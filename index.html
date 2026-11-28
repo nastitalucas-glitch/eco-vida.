@@ -1,0 +1,2425 @@
+```html
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECO VIDA | Cuidar la Tierra es proteger la vida</title>
+  <meta name="description" content="Plataforma ambiental interactiva dedicada al cuidado del medio ambiente, soluciones contra los basureros a cielo abierto y acción ciudadana." />
+
+  <!-- Tipografía Google Fonts: Inter y Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Configuración de colores azules mates y tranquilos -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            eco: {
+              marine: '#1F3546',      // Azul marino profundo mate
+              petrol: '#2A485E',      // Azul petróleo tranquilo
+              royal: '#346382',       // Azul rey mate suave
+              electric: '#3D6F8E',    // Azul acero/eléctrico mate sin neón
+              sky: '#5C8FB0',         // Azul cielo tranquilo
+              turquoise: '#4E8296',   // Azul turquesa mate suave
+              mist: '#DCE8F0',        // Fondo principal azul pastel mate
+              breeze: '#CFE0EC',      // Fondo secundario azul brisa mate
+              smoke: '#E6EFF5',       // Superficie azul humo mate
+              card: '#EBF3F8',        // Tarjeta azul claro mate (no blanco brillante)
+              softwhite: '#F2F7FA',   // Azul hielo muy suave para chips/campos
+              border: '#B8CEE0',      // Borde mate azulado
+              forest: '#2F6B56',      // Verde bosque mate
+              nature: '#4B856F',      // Verde naturaleza mate
+              ink: '#182A38',         // Texto principal oscuro azulado
+              muted: '#466073',       // Texto secundario sereno
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #DCE8F0;
+      color: #182A38;
+      overflow-x: hidden;
+    }
+
+    /* Barra de navegación azul mate translúcida */
+    .matte-nav {
+      background: rgba(220, 232, 240, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #B8CEE0;
+    }
+
+    /* Tarjetas en azul claro mate sin brillo artificial */
+    .matte-card {
+      background-color: #EBF3F8;
+      border: 1px solid #B8CEE0;
+      box-shadow: 0 6px 20px -6px rgba(31, 53, 70, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .matte-card:hover {
+      border-color: #7FA5C2;
+      box-shadow: 0 12px 26px -8px rgba(31, 53, 70, 0.13);
+    }
+
+    /* Tarjeta oscura mate sobre fondo marino */
+    .matte-card-dark {
+      background: rgba(31, 53, 70, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(184, 206, 224, 0.28);
+      box-shadow: 0 8px 24px -6px rgba(15, 29, 40, 0.35);
+    }
+
+    /* Degradado azul envolvente mate para el Hero */
+    .hero-matte-bg {
+      background: linear-gradient(160deg, #1F3546 0%, #2A485E 55%, #346382 100%);
+    }
+
+    /* Scrollbar azul mate */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #CFE0EC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7FA5C2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3D6F8E;
+    }
+
+    /* Estilos para arrastrar y soltar */
+    .drag-item {
+      cursor: grab;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .drag-item:active {
+      cursor: grabbing;
+    }
+    .drop-zone.drag-over {
+      border-color: #346382 !important;
+      background-color: #C4D9E8 !important;
+      transform: scale(1.01);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-eco-breeze selection:text-eco-marine">
+
+  <!-- NOTIFICACIÓN FLOTANTE (TOAST) EN LUGAR DE ALERT() -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA DE NAVEGACIÓN RESPONSIVA                                     -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 matte-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logotipo ECO VIDA -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-11 h-11 rounded-2xl bg-eco-marine flex items-center justify-center shadow-sm group-hover:bg-eco-royal transition-colors">
+            <!-- SVG Personalizado: Globo Terráqueo + Hoja en azul mate y verde naturaleza -->
+            <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="13" stroke="#9EC0D6" stroke-width="2.2"/>
+              <path d="M5.5 18H30.5" stroke="#9EC0D6" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.75"/>
+              <path d="M18 5C21.5 9 23.2 13.5 23.2 18C23.2 22.5 21.5 27 18 31" stroke="#9EC0D6" stroke-width="1.5" stroke-opacity="0.75"/>
+              <path d="M18 5C14.5 9 12.8 13.5 12.8 18C12.8 22.5 14.5 27 18 31" stroke="#9EC0D6" stroke-width="1.5" stroke-opacity="0.75"/>
+              <path d="M17.5 22.5C17.5 16.5 21.5 12 27.5 12C27.5 18 23.5 22.5 17.5 22.5Z" fill="#5E9A82" stroke="#1F3546" stroke-width="1"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl tracking-tight text-eco-marine block leading-none">
+              ECO <span class="text-eco-royal">VIDA</span>
+            </span>
+            <span class="text-[11px] text-eco-muted font-medium tracking-wide hidden sm:block">
+              Cuidar la Tierra es proteger la vida
+            </span>
+          </div>
+        </a>
+
+        <!-- Menú Desktop -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+          <a href="#inicio" class="px-3 py-2 rounded-xl text-sm font-medium text-eco-muted hover:text-eco-marine hover:bg-eco-breeze/80 transition">Inicio</a>
+          <a href="#problematica" class="px-3 py-2 rounded-xl text-sm font-medium text-eco-muted hover:text-eco-marine hover:bg-eco-breeze/80 transition">Problemática</a>
+          <a href="#soluciones" class="px-3 py-2 rounded-xl text-sm font-medium text-eco-muted hover:text-eco-marine hover:bg-eco-breeze/80 transition">Soluciones</a>
+          <a href="#ecoactivate" class="px-3 py-2 rounded-xl text-sm font-medium text-eco-muted hover:text-eco-marine hover:bg-eco-breeze/80 transition">EcoActívate</a>
+          <a href="#retos" class="px-3 py-2 rounded-xl text-sm font-medium text-eco-muted hover:text-eco-marine hover:bg-eco-breeze/80 transition">Retos</a>
+          <a href="#comunidad" class="px-3 py-2 rounded-xl text-sm font-medium text-eco-muted hover:text-eco-marine hover:bg-eco-breeze/80 transition">Comunidad</a>
+          <a href="#equipo" class="px-3 py-2 rounded-xl text-sm font-medium text-eco-muted hover:text-eco-marine hover:bg-eco-breeze/80 transition">Equipo</a>
+          <a href="#contacto" class="ml-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-eco-royal text-white hover:bg-eco-marine transition">
+            Contacto
+          </a>
+        </nav>
+
+        <!-- Botón Menú Móvil -->
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl bg-eco-card border border-eco-border text-eco-marine hover:bg-eco-breeze transition">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-eco-smoke border-b border-eco-border px-4 pt-2 pb-6 space-y-1 shadow-lg">
+      <a href="#inicio" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-eco-ink hover:bg-eco-breeze hover:text-eco-royal">Inicio</a>
+      <a href="#problematica" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-eco-ink hover:bg-eco-breeze hover:text-eco-royal">Problemática Ambiental</a>
+      <a href="#soluciones" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-eco-ink hover:bg-eco-breeze hover:text-eco-royal">Ideas que Transforman</a>
+      <a href="#ecoactivate" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-eco-ink hover:bg-eco-breeze hover:text-eco-royal">EcoActívate (Juegos)</a>
+      <a href="#retos" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-eco-ink hover:bg-eco-breeze hover:text-eco-royal">Acepta el Reto</a>
+      <a href="#comunidad" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-eco-ink hover:bg-eco-breeze hover:text-eco-royal">Comunidad ECO VIDA</a>
+      <a href="#equipo" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-eco-ink hover:bg-eco-breeze hover:text-eco-royal">Nuestro Equipo</a>
+      <a href="#contacto" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold bg-eco-royal text-white text-center mt-2">Contacto</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. PORTADA (HERO) + INTRODUCCIÓN + DATOS VERIFICABLES                 -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-24 hero-matte-bg text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Columna de Texto -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-slate-300/25 text-slate-100 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+            <span>Iniciativa Ambiental · Conciencia, Naturaleza y Acción Ciudadana</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12]">
+            <span class="text-white block">ECO VIDA</span>
+            <span class="text-sky-200 block mt-2 font-bold">“Cuidar la Tierra es proteger la vida”</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-200 font-normal italic border-l-4 border-emerald-400/80 pl-4 text-left max-w-2xl mx-auto lg:mx-0">
+            “No heredamos la Tierra de nuestros ancestros; la tomamos prestada de las futuras generaciones. Cada residuo que evitamos y cada espacio que recuperamos devuelve aliento al planeta.”
+          </p>
+
+          <p class="text-slate-200/90 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            <strong class="text-white">ECO VIDA</strong> es una plataforma de educación ambiental y participación ciudadana creada para visibilizar el impacto de los <strong class="text-white">basureros a cielo abierto</strong> y transformar la conciencia en soluciones prácticas, serenas y comunitarias.
+          </p>
+
+          <!-- Botones Principales Funcionales con acabado mate -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#problematica" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-eco-electric hover:bg-eco-sky text-white font-semibold text-base transition flex items-center justify-center gap-2.5 shadow-sm">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+              <span>Conoce nuestro proyecto</span>
+            </a>
+            <a href="#retos" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-slate-300/30 text-white font-semibold text-base transition flex items-center justify-center gap-2.5">
+              <i data-lucide="sprout" class="w-5 h-5 text-emerald-300"></i>
+              <span>Únete al cambio</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Visual (Fotografía de Naturaleza + Tarjeta Flotante Mate) -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden border border-slate-300/25 shadow-xl group">
+            <img 
+              src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80" 
+              onerror="this.onerror=null;this.src='https://placehold.co/800x900/2A485E/DCE8F0?text=ECO+VIDA+Naturaleza';"
+              alt="Bosque frondoso iluminado por el sol representando la vida natural" 
+              class="w-full h-[380px] sm:h-[460px] object-cover group-hover:scale-103 transition duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-eco-marine/85 via-eco-marine/25 to-transparent"></div>
+
+            <!-- Overlay informativo dentro de la imagen -->
+            <div class="absolute bottom-5 left-5 right-5 matte-card-dark rounded-2xl p-4 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-eco-forest/50 border border-emerald-300/40 flex items-center justify-center text-emerald-200 shrink-0">
+                  <i data-lucide="globe-2" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-sky-200 font-semibold uppercase tracking-wider">Misión Activa</p>
+                  <p class="text-sm font-bold text-white">Cero Basureros a Cielo Abierto</p>
+                </div>
+              </div>
+              <a href="#ecoactivate" class="px-3.5 py-2 rounded-xl bg-eco-mist text-eco-marine font-bold text-xs hover:bg-white transition shrink-0">
+                Explorar →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL DE ESTADÍSTICAS AMBIENTALES VERIFICABLES SOBRE AZUL MATE -->
+  <section class="py-16 bg-eco-mist border-b border-eco-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
+        <div>
+          <span class="text-eco-royal font-semibold text-xs uppercase tracking-widest">Panorama Global Verificado</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-eco-marine mt-1">La realidad de los residuos en cifras</h2>
+        </div>
+        <p class="text-xs text-eco-muted">
+          Fuentes oficiales: Banco Mundial (<em>What a Waste 2.0</em>) y Programa de las Naciones Unidas para el Medio Ambiente (PNUMA / UNEP).
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Dato 1 -->
+        <div class="matte-card rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-eco-breeze text-eco-royal flex items-center justify-center mb-4 border border-eco-border">
+            <i data-lucide="trash-2" class="w-6 h-6"></i>
+          </div>
+          <div class="font-display font-extrabold text-3xl text-eco-marine">2,010+ <span class="text-lg font-bold text-eco-royal">Millones</span></div>
+          <p class="text-sm text-eco-muted mt-2 leading-relaxed">
+            De toneladas de residuos sólidos municipales se generan cada año en las ciudades del mundo.
+          </p>
+          <span class="inline-block mt-3 text-[11px] font-medium text-eco-royal bg-eco-breeze px-2.5 py-1 rounded-lg">Fuente: Banco Mundial</span>
+        </div>
+
+        <!-- Dato 2 -->
+        <div class="matte-card rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-amber-100/80 text-amber-800 flex items-center justify-center mb-4 border border-amber-300/70">
+            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+          </div>
+          <div class="font-display font-extrabold text-3xl text-eco-marine">Al menos <span class="text-amber-800">33%</span></div>
+          <p class="text-sm text-eco-muted mt-2 leading-relaxed">
+            De esos residuos no se gestionan de forma ambientalmente segura y terminan en basureros a cielo abierto o quemas.
+          </p>
+          <span class="inline-block mt-3 text-[11px] font-medium text-eco-royal bg-eco-breeze px-2.5 py-1 rounded-lg">Fuente: Banco Mundial</span>
+        </div>
+
+        <!-- Dato 3 -->
+        <div class="matte-card rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-eco-breeze text-eco-electric flex items-center justify-center mb-4 border border-eco-border">
+            <i data-lucide="waves" class="w-6 h-6"></i>
+          </div>
+          <div class="font-display font-extrabold text-3xl text-eco-marine">11 <span class="text-lg font-bold text-eco-electric">Millones</span></div>
+          <p class="text-sm text-eco-muted mt-2 leading-relaxed">
+            De toneladas de desechos plásticos ingresan anualmente a los ecosistemas acuáticos y océanos.
+          </p>
+          <span class="inline-block mt-3 text-[11px] font-medium text-eco-royal bg-eco-breeze px-2.5 py-1 rounded-lg">Fuente: PNUMA (UNEP)</span>
+        </div>
+
+        <!-- Dato 4 -->
+        <div class="matte-card rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100/80 text-eco-forest flex items-center justify-center mb-4 border border-emerald-300/70">
+            <i data-lucide="sprout" class="w-6 h-6"></i>
+          </div>
+          <div class="font-display font-extrabold text-3xl text-eco-marine">~44% <span class="text-lg font-bold text-eco-forest">Orgánicos</span></div>
+          <p class="text-sm text-eco-muted mt-2 leading-relaxed">
+            De la basura global son restos de alimentos y materia verde aprovechable mediante compostaje en lugar de contaminar.
+          </p>
+          <span class="inline-block mt-3 text-[11px] font-medium text-eco-forest bg-emerald-100/80 px-2.5 py-1 rounded-lg">Fuente: Banco Mundial</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. PROBLEMÁTICA AMBIENTAL: BASUREROS A CIELO ABIERTO                  -->
+  <!-- ===================================================================== -->
+  <section id="problematica" class="py-20 lg:py-28 bg-eco-breeze">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Encabezado de Sección -->
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-eco-card border border-eco-border text-eco-royal text-xs font-bold uppercase tracking-wider">
+          <i data-lucide="search-alert" class="w-4 h-4"></i> Diagnóstico Ambiental
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-eco-marine mt-4">
+          La crisis silenciosa de los <span class="text-eco-royal">Basureros a Cielo Abierto</span>
+        </h2>
+        <p class="text-eco-muted mt-4 text-base sm:text-lg leading-relaxed">
+          Comprender qué ocurre cuando los residuos se abandonan sin control es el primer paso para transformar nuestras comunidades.
+        </p>
+      </div>
+
+      <!-- Bloque Introductorio: ¿Qué son y cómo se originan? + Causas -->
+      <div class="grid lg:grid-cols-12 gap-8 mb-12 items-stretch">
+        <div class="lg:col-span-6 matte-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-eco-royal text-white flex items-center justify-center">
+                <i data-lucide="layers" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-eco-marine">¿Qué son y cómo se originan?</h3>
+            </div>
+            <p class="text-eco-muted leading-relaxed mb-4">
+              Un <strong class="text-eco-marine">basurero o vertedero a cielo abierto</strong> es un terreno donde se depositan residuos sólidos urbanos, industriales o de construcción directamente sobre el suelo, sin impermeabilización, sin cobertura diaria ni sistemas para capturar líquidos tóxicos o gases.
+            </p>
+            <p class="text-eco-muted leading-relaxed">
+              Suelen originarse en barrancas, terrenos baldíos, orillas de ríos o periferias urbanas cuando una pequeña acumulación informal de bolsas de basura no es retirada a tiempo, generando un “efecto imán” que lleva a más personas a arrojar desechos en el mismo punto.
+            </p>
+          </div>
+
+          <!-- Infografía visual del ciclo del vertedero -->
+          <div class="mt-6 pt-6 border-t border-eco-border">
+            <p class="text-xs font-bold uppercase tracking-wider text-eco-royal mb-3">Proceso de degradación sin control:</p>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-eco-smoke rounded-xl p-3 border border-eco-border">
+                <span class="text-eco-royal font-bold text-sm block">1. Acumulación</span>
+                <span class="text-[11px] text-eco-muted">Vertido sin separación</span>
+              </div>
+              <div class="bg-eco-smoke rounded-xl p-3 border border-eco-border">
+                <span class="text-amber-800 font-bold text-sm block">2. Filtración</span>
+                <span class="text-[11px] text-eco-muted">Lixiviados y gas metano</span>
+              </div>
+              <div class="bg-eco-smoke rounded-xl p-3 border border-eco-border">
+                <span class="text-rose-800 font-bold text-sm block">3. Dispersión</span>
+                <span class="text-[11px] text-eco-muted">Daño a agua, aire y salud</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Principales Causas -->
+        <div class="lg:col-span-6 matte-card rounded-3xl p-7 sm:p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-12 h-12 rounded-2xl bg-eco-breeze text-eco-royal flex items-center justify-center border border-eco-border">
+              <i data-lucide="git-branch" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-eco-marine">Principales Causas</h3>
+          </div>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3.5 bg-eco-smoke p-4 rounded-2xl border border-eco-border">
+              <span class="w-7 h-7 rounded-lg bg-eco-marine text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">01</span>
+              <div>
+                <h4 class="font-bold text-eco-marine text-sm sm:text-base">Consumo excesivo de productos desechables</h4>
+                <p class="text-eco-muted text-xs sm:text-sm mt-1">Uso masivo de plásticos de un solo uso y empaques no retornables que superan la capacidad local de manejo.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3.5 bg-eco-smoke p-4 rounded-2xl border border-eco-border">
+              <span class="w-7 h-7 rounded-lg bg-eco-royal text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">02</span>
+              <div>
+                <h4 class="font-bold text-eco-marine text-sm sm:text-base">Falta de separación desde el origen</h4>
+                <p class="text-eco-muted text-xs sm:text-sm mt-1">Mezclar residuos orgánicos con plásticos, vidrio y pilas contamina materiales que podrían reciclarse fácilmente.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3.5 bg-eco-smoke p-4 rounded-2xl border border-eco-border">
+              <span class="w-7 h-7 rounded-lg bg-eco-electric text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">03</span>
+              <div>
+                <h4 class="font-bold text-eco-marine text-sm sm:text-base">Cobertura insuficiente de recolección y educación</h4>
+                <p class="text-eco-muted text-xs sm:text-sm mt-1">Rutas irregulares de recolección, ausencia de contenedores comunitarios y desconocimiento del impacto ambiental.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Explorador Interactivo de Consecuencias Ambientales y Sociales -->
+      <div class="matte-card rounded-3xl p-6 sm:p-8 lg:p-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-eco-marine">Consecuencias Ambientales y Comunitarias</h3>
+            <p class="text-eco-muted text-sm mt-1">Selecciona cada dimensión para explorar el impacto detallado de los basureros a cielo abierto:</p>
+          </div>
+        </div>
+
+        <!-- Botones de Pestañas de Impacto -->
+        <div id="impact-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
+          <button data-impact="suelo" class="impact-tab-btn active-impact flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-bold text-sm transition bg-eco-royal text-white shadow-sm">
+            <i data-lucide="mountain" class="w-4 h-4"></i>
+            <span>Suelo</span>
+          </button>
+          <button data-impact="agua" class="impact-tab-btn flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-bold text-sm transition bg-eco-smoke text-eco-muted hover:text-eco-marine border border-eco-border">
+            <i data-lucide="droplets" class="w-4 h-4"></i>
+            <span>Agua</span>
+          </button>
+          <button data-impact="aire" class="impact-tab-btn flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-bold text-sm transition bg-eco-smoke text-eco-muted hover:text-eco-marine border border-eco-border">
+            <i data-lucide="wind" class="w-4 h-4"></i>
+            <span>Aire</span>
+          </button>
+          <button data-impact="fauna" class="impact-tab-btn flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-bold text-sm transition bg-eco-smoke text-eco-muted hover:text-eco-marine border border-eco-border">
+            <i data-lucide="bird" class="w-4 h-4"></i>
+            <span>Fauna y Flora</span>
+          </button>
+          <button data-impact="comunidad" class="impact-tab-btn col-span-2 sm:col-span-1 flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-bold text-sm transition bg-eco-smoke text-eco-muted hover:text-eco-marine border border-eco-border">
+            <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+            <span>Comunidades</span>
+          </button>
+        </div>
+
+        <!-- Panel Dinámico de Contenido del Impacto -->
+        <div id="impact-content" class="grid lg:grid-cols-12 gap-8 items-center bg-eco-smoke rounded-2xl p-6 sm:p-8 border border-eco-border">
+          <!-- Renderizado dinámicamente por JS -->
+        </div>
+
+        <!-- Banner: Importancia de encontrar soluciones -->
+        <div class="mt-8 rounded-2xl bg-eco-breeze border border-eco-border p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-eco-forest/15 text-eco-forest flex items-center justify-center shrink-0 border border-eco-nature/30">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-eco-marine">¿Por qué es urgente actuar hoy?</h4>
+              <p class="text-eco-muted text-sm mt-1 leading-relaxed">
+                Cada tonelada desviada de un tiradero a cielo abierto evita emisiones de metano (un gas 28 veces más potente que el CO₂ en 100 años), protege nuestras fuentes de agua dulce y devuelve dignidad a los espacios públicos.
+              </p>
+            </div>
+          </div>
+          <a href="#soluciones" class="px-6 py-3 rounded-xl bg-eco-forest text-white font-semibold text-sm hover:bg-eco-marine transition shrink-0">
+            Ver 10 Soluciones →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+ <!-- ===================================================================== -->
+  <!-- 4. SOLUCIONES Y ESTRATEGIAS INNOVADORAS ("Ideas que transforman")     -->
+  <!-- ===================================================================== -->
+  <section id="soluciones" class="py-20 lg:py-28 bg-eco-mist border-t border-eco-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-eco-card border border-eco-border text-eco-royal text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="lightbulb" class="w-4 h-4"></i> Innovación y Acción
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-eco-marine mt-3">
+            Ideas que <span class="text-eco-royal">Transforman</span>
+          </h2>
+          <p class="text-eco-muted mt-3 text-base sm:text-lg">
+            10 estrategias prácticas, tecnológicas y comunitarias para erradicar los basureros a cielo abierto y construir ciudades limpias.
+          </p>
+        </div>
+
+        <!-- Buscador y Filtro de Estrategias -->
+        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-eco-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input 
+              type="text" 
+              id="solution-search" 
+              placeholder="Buscar estrategia..." 
+              class="w-full pl-10 pr-4 py-3 rounded-xl bg-eco-card border border-eco-border text-eco-marine placeholder-eco-muted/70 text-sm focus:outline-none focus:border-eco-royal"
+            />
+          </div>
+          <select id="solution-filter" class="px-4 py-3 rounded-xl bg-eco-card border border-eco-border text-eco-marine text-sm focus:outline-none focus:border-eco-royal">
+            <option value="todas">Todas las áreas (10)</option>
+            <option value="tecnologia">Tecnología y Reporte</option>
+            <option value="comunidad">Acción Comunitaria</option>
+            <option value="aprovechamiento">Reciclaje y Reutilización</option>
+            <option value="educacion">Educación y Cultura</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Grid de las 10 Estrategias -->
+      <div id="solutions-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Generado dinámicamente por JS con las 10 estrategias detalladas -->
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE DETALLE PARA CADA ESTRATEGIA -->
+  <div id="solution-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-eco-marine/65 backdrop-blur-sm">
+    <div class="bg-eco-card rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative border border-eco-border shadow-2xl">
+      <button id="close-solution-modal" aria-label="Cerrar detalle" class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-eco-breeze border border-eco-border text-eco-muted hover:text-eco-marine flex items-center justify-center transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="solution-modal-body"></div>
+    </div>
+  </div>
+  <!-- ===================================================================== -->
+  <!-- 5. ECO ACTIVIDADES Y JUEGOS ("EcoActívate")                           -->
+  <!-- ===================================================================== -->
+  <section id="ecoactivate" class="py-20 lg:py-28 bg-eco-breeze border-t border-eco-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 border border-emerald-300/80 text-eco-forest text-xs font-bold uppercase tracking-wider">
+          <i data-lucide="gamepad-2" class="w-4 h-4"></i> Zona Interactiva de Aprendizaje
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-eco-marine mt-3">
+          <span class="text-eco-royal">EcoActívate:</span> Aprende Jugando
+        </h2>
+        <p class="text-eco-muted mt-3 text-base sm:text-lg">
+          Pon a prueba tus conocimientos, clasifica residuos, gira la ruleta ecológica y calcula tu impacto diario.
+        </p>
+      </div>
+
+      <!-- Navegación de las 6 Actividades -->
+      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" id="activity-nav">
+        <button data-act="quiz" class="act-tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 bg-eco-royal text-white shadow-sm transition">
+          <i data-lucide="help-circle" class="w-4 h-4"></i> A. Quiz Ecológico
+        </button>
+        <button data-act="clasifica" class="act-tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 bg-eco-card text-eco-muted hover:text-eco-marine border border-eco-border transition">
+          <i data-lucide="recycle" class="w-4 h-4"></i> B. Clasifica Residuos
+        </button>
+        <button data-act="ruleta" class="act-tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 bg-eco-card text-eco-muted hover:text-eco-marine border border-eco-border transition">
+          <i data-lucide="disc" class="w-4 h-4"></i> C. Ruleta Ecológica
+        </button>
+        <button data-act="reto7" class="act-tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 bg-eco-card text-eco-muted hover:text-eco-marine border border-eco-border transition">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i> D. Reto 7 Días
+        </button>
+        <button data-act="calculadora" class="act-tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 bg-eco-card text-eco-muted hover:text-eco-marine border border-eco-border transition">
+          <i data-lucide="calculator" class="w-4 h-4"></i> E. Calculadora Ambiental
+        </button>
+        <button data-act="ideas" class="act-tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 bg-eco-card text-eco-muted hover:text-eco-marine border border-eco-border transition">
+          <i data-lucide="palette" class="w-4 h-4"></i> F. Ideas Creativas
+        </button>
+      </div>
+
+      <!-- CONTENEDOR DE LAS 6 ACTIVIDADES -->
+      <div class="matte-card rounded-3xl p-6 sm:p-8 lg:p-10 min-h-[460px]">
+
+        <!-- A. QUIZ ECOLÓGICO -->
+        <div id="panel-quiz" class="activity-panel">
+          <div class="max-w-3xl mx-auto">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-eco-border">
+              <div>
+                <h3 class="font-display font-bold text-2xl text-eco-marine">Quiz Ecológico ECO VIDA</h3>
+                <p class="text-eco-muted text-sm">Responde 8 preguntas sobre residuos, reciclaje y protección ambiental.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span id="quiz-progress-badge" class="px-3.5 py-1.5 rounded-xl bg-eco-smoke border border-eco-border text-eco-royal font-bold text-xs">
+                  Pregunta 1 de 8
+                </span>
+                <span id="quiz-score-badge" class="px-3.5 py-1.5 rounded-xl bg-emerald-100/80 border border-emerald-300/70 text-eco-forest font-bold text-xs">
+                  Puntos: 0
+                </span>
+              </div>
+            </div>
+
+            <div id="quiz-body" class="py-6">
+              <!-- Contenido dinámico del Quiz -->
+            </div>
+          </div>
+        </div>
+
+        <!-- B. CLASIFICA LOS RESIDUOS (DRAG & DROP + TAP ACCESIBLE) -->
+        <div id="panel-clasifica" class="activity-panel hidden">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-eco-border mb-6">
+            <div>
+              <h3 class="font-display font-bold text-2xl text-eco-marine">Clasifica los Residuos</h3>
+              <p class="text-eco-muted text-sm">Arrastra cada residuo hacia su contenedor correcto (o tócalo para seleccionarlo y luego toca el contenedor).</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="sort-score" class="px-4 py-2 rounded-xl bg-eco-smoke border border-eco-border text-eco-royal font-bold text-sm">
+                Aciertos: 0 / 12
+              </span>
+              <button id="reset-sort-btn" class="px-4 py-2 rounded-xl bg-eco-smoke hover:bg-eco-breeze border border-eco-border text-eco-marine text-sm font-semibold transition flex items-center gap-1.5">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reiniciar
+              </button>
+            </div>
+          </div>
+
+          <!-- Bandeja de Residuos por Clasificar -->
+          <div class="mb-8">
+            <p class="text-xs font-bold uppercase tracking-wider text-eco-royal mb-3">Residuos disponibles (Arrastra o selecciona uno):</p>
+            <div id="trash-pool" class="flex flex-wrap gap-3 min-h-[76px] p-4 rounded-2xl bg-eco-smoke border border-dashed border-eco-sky/70">
+              <!-- Items generados por JS -->
+            </div>
+          </div>
+
+          <!-- 3 Contenedores Destino en tonos azules y verdes mates -->
+          <div class="grid md:grid-cols-3 gap-5">
+            <!-- Orgánicos -->
+            <div data-bin="organico" class="drop-zone rounded-2xl p-5 bg-emerald-100/55 border-2 border-eco-nature/60 transition-all min-h-[190px] flex flex-col justify-between cursor-pointer">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="w-10 h-10 rounded-xl bg-eco-forest/15 text-eco-forest flex items-center justify-center">
+                    <i data-lucide="apple" class="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-display font-bold text-lg text-eco-forest">Orgánicos</h4>
+                    <span class="text-xs text-eco-muted">Restos de comida y jardín</span>
+                  </div>
+                </div>
+              </div>
+              <div id="bin-list-organico" class="flex flex-wrap gap-1.5 mt-3"></div>
+            </div>
+
+            <!-- Reciclables -->
+            <div data-bin="reciclable" class="drop-zone rounded-2xl p-5 bg-eco-breeze/75 border-2 border-eco-sky/70 transition-all min-h-[190px] flex flex-col justify-between cursor-pointer">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="w-10 h-10 rounded-xl bg-eco-royal/15 text-eco-royal flex items-center justify-center">
+                    <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-display font-bold text-lg text-eco-royal">Reciclables</h4>
+                    <span class="text-xs text-eco-muted">Papel, cartón, PET, vidrio, latas</span>
+                  </div>
+                </div>
+              </div>
+              <div id="bin-list-reciclable" class="flex flex-wrap gap-1.5 mt-3"></div>
+            </div>
+
+            <!-- No Reciclables -->
+            <div data-bin="noreciclable" class="drop-zone rounded-2xl p-5 bg-slate-200/65 border-2 border-slate-400/60 transition-all min-h-[190px] flex flex-col justify-between cursor-pointer">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="w-10 h-10 rounded-xl bg-slate-300/80 text-slate-800 flex items-center justify-center">
+                    <i data-lucide="trash" class="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-display font-bold text-lg text-slate-800">No Reciclables</h4>
+                    <span class="text-xs text-eco-muted">Sanitarios, unicel sucio, envolturas</span>
+                  </div>
+                </div>
+              </div>
+              <div id="bin-list-noreciclable" class="flex flex-wrap gap-1.5 mt-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. RULETA ECOLÓGICA -->
+        <div id="panel-ruleta" class="activity-panel hidden">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 flex flex-col items-center">
+              <div class="relative w-72 h-72 sm:w-80 sm:h-80">
+                <!-- Puntero superior mate -->
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[24px] border-t-eco-marine drop-shadow"></div>
+                <canvas id="eco-wheel-canvas" class="w-full h-full rounded-full shadow-md border-4 border-eco-breeze"></canvas>
+              </div>
+              <button id="spin-wheel-btn" class="mt-6 px-8 py-3.5 rounded-2xl bg-eco-royal hover:bg-eco-marine text-white font-bold text-base shadow-sm transition flex items-center gap-2">
+                <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                <span>Girar Ruleta Ecológica</span>
+              </button>
+            </div>
+
+            <div class="lg:col-span-6 space-y-5">
+              <span class="text-xs font-bold uppercase tracking-wider text-eco-royal">Desafío Aleatorio</span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-eco-marine">¿Qué acción ambiental te tocará hoy?</h3>
+              <p class="text-eco-muted text-sm leading-relaxed">
+                Gira la ruleta para recibir una misión ecológica inmediata que puedes aplicar en tu hogar, escuela o colonia para reducir residuos.
+              </p>
+
+              <div id="wheel-result-box" class="bg-eco-smoke border border-eco-border rounded-2xl p-6">
+                <p class="text-eco-muted text-sm font-medium">Presiona <strong class="text-eco-marine">"Girar Ruleta Ecológica"</strong> para descubrir tu reto.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- D. RETO DE LOS 7 DÍAS -->
+        <div id="panel-reto7" class="activity-panel hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-eco-border mb-6">
+            <div>
+              <h3 class="font-display font-bold text-2xl text-eco-marine">Reto Semanal de los 7 Días</h3>
+              <p class="text-eco-muted text-sm">Marca cada día conforme completes la acción propuesta. Tu avance se guarda automáticamente.</p>
+            </div>
+            <div class="text-right">
+              <span id="reto7-counter" class="font-display font-extrabold text-2xl text-eco-forest">0 / 7 días</span>
+              <p class="text-xs text-eco-muted">Progreso semanal</p>
+            </div>
+          </div>
+
+          <div id="reto7-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Generado dinámicamente por JS -->
+          </div>
+        </div>
+
+        <!-- E. CALCULADORA AMBIENTAL -->
+        <div id="panel-calculadora" class="activity-panel hidden">
+          <div class="max-w-4xl mx-auto">
+            <div class="mb-6">
+              <h3 class="font-display font-bold text-2xl text-eco-marine">Calculadora de Hábitos y Reducción de Residuos</h3>
+              <p class="text-eco-muted text-sm mt-1">Evalúa tus hábitos cotidianos y descubre cuánto impacto positivo puedes generar cada año.</p>
+            </div>
+
+            <form id="eco-calc-form" class="grid md:grid-cols-2 gap-5">
+              <div class="bg-eco-smoke p-5 rounded-2xl border border-eco-border">
+                <label class="block text-sm font-bold text-eco-marine mb-2">1. Botellas y vasos desechables a la semana:</label>
+                <select id="calc-plastics" class="w-full px-4 py-3 rounded-xl bg-eco-card border border-eco-border text-eco-marine text-sm focus:outline-none focus:border-eco-royal">
+                  <option value="0">0 (Siempre uso termo o botella reutilizable)</option>
+                  <option value="3">1 a 3 por semana</option>
+                  <option value="8">4 a 10 por semana</option>
+                  <option value="15">Más de 10 por semana</option>
+                </select>
+              </div>
+
+              <div class="bg-eco-smoke p-5 rounded-2xl border border-eco-border">
+                <label class="block text-sm font-bold text-eco-marine mb-2">2. ¿Separas residuos orgánicos y reciclables en casa?</label>
+                <select id="calc-sorting" class="w-full px-4 py-3 rounded-xl bg-eco-card border border-eco-border text-eco-marine text-sm focus:outline-none focus:border-eco-royal">
+                  <option value="10">Sí, separo orgánicos, reciclables y basura</option>
+                  <option value="5">A veces separo cartón o botellas</option>
+                  <option value="0">No separo, todo va a una misma bolsa</option>
+                </select>
+              </div>
+
+              <div class="bg-eco-smoke p-5 rounded-2xl border border-eco-border">
+                <label class="block text-sm font-bold text-eco-marine mb-2">3. Uso de bolsas al hacer compras:</label>
+                <select id="calc-bags" class="w-full px-4 py-3 rounded-xl bg-eco-card border border-eco-border text-eco-marine text-sm focus:outline-none focus:border-eco-royal">
+                  <option value="10">Siempre llevo bolsas de tela o reutilizables</option>
+                  <option value="5">Reutilizo las bolsas plásticas que ya tengo</option>
+                  <option value="0">Pido bolsas nuevas en cada compra</option>
+                </select>
+              </div>
+
+              <div class="bg-eco-smoke p-5 rounded-2xl border border-eco-border">
+                <label class="block text-sm font-bold text-eco-marine mb-2">4. Aprovechamiento de residuos orgánicos:</label>
+                <select id="calc-compost" class="w-full px-4 py-3 rounded-xl bg-eco-card border border-eco-border text-eco-marine text-sm focus:outline-none focus:border-eco-royal">
+                  <option value="10">Hago composta o entrego orgánicos a acopio</option>
+                  <option value="5">Reduzco desperdicio planificando comidas</option>
+                  <option value="0">Van directo a la basura común</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-2 flex justify-end">
+                <button type="submit" class="px-7 py-3.5 rounded-2xl bg-eco-royal hover:bg-eco-marine text-white font-bold text-sm transition flex items-center gap-2">
+                  <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Calcular mi diagnóstico ambiental
+                </button>
+              </div>
+            </form>
+
+            <div id="calc-result" class="hidden mt-6 bg-emerald-100/60 border border-emerald-300/80 rounded-2xl p-6">
+              <!-- Resultado generado por JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- F. IDEAS CREATIVAS (GALERÍA DIY) -->
+        <div id="panel-ideas" class="activity-panel hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-eco-border mb-6">
+            <div>
+              <h3 class="font-display font-bold text-2xl text-eco-marine">Galería de Ideas Creativas (Reutilización)</h3>
+              <p class="text-eco-muted text-sm">Transforma materiales cotidianos en objetos útiles y reduce la basura que llega a los vertederos.</p>
+            </div>
+          </div>
+
+          <div id="diy-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Generado dinámicamente por JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+<!-- ===================================================================== -->
+  <!-- 7. COMUNIDAD ECO VIDA (MURO PERSISTENTE Y GALERÍA)                    -->
+  <!-- ===================================================================== -->
+  <section id="comunidad" class="py-20 lg:py-28 bg-eco-breeze border-t border-eco-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-eco-card border border-eco-border text-eco-royal text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="users" class="w-4 h-4"></i> Participación Ciudadana
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-eco-marine mt-3">
+            Comunidad <span class="text-eco-royal">ECO VIDA</span>
+          </h2>
+          <p class="text-eco-muted mt-2 max-w-2xl text-base">
+            Comparte tu compromiso ambiental, propón ideas para recuperar espacios naturales o difunde una campaña de limpieza. Las publicaciones permanecen guardadas.
+          </p>
+        </div>
+
+        <!-- Estado de Conexión / Autenticación -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div id="db-status-pill" class="px-3.5 py-2 rounded-xl bg-eco-card border border-emerald-300/80 text-xs font-semibold text-eco-forest flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-eco-forest"></span>
+            <span>Almacenamiento Activo</span>
+          </div>
+          <button id="google-auth-btn" class="hidden px-4 py-2 rounded-xl bg-eco-marine text-white font-bold text-xs hover:bg-eco-royal transition flex items-center gap-2">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span id="auth-btn-text">Conectar cuenta</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Formulario para Publicar en el Muro -->
+        <div class="lg:col-span-5 matte-card rounded-3xl p-6 sm:p-8 lg:sticky lg:top-24">
+          <h3 class="font-display font-bold text-xl text-eco-marine mb-1">Publicar compromiso o propuesta</h3>
+          <p class="text-xs text-eco-muted mb-5">Tu aporte inspira a más personas a cuidar nuestro entorno.</p>
+
+          <form id="community-form" class="space-y-4">
+            <div>
+              <label for="comm-author" class="block text-xs font-bold uppercase tracking-wider text-eco-royal mb-1.5">Tu nombre o alias *</label>
+              <input type="text" id="comm-author" required maxlength="50" placeholder="Ej. Sofía M. / Colectivo Verde" class="w-full px-4 py-3 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine placeholder-eco-muted/60 text-sm focus:outline-none focus:border-eco-royal" />
+            </div>
+
+            <div>
+              <label for="comm-category" class="block text-xs font-bold uppercase tracking-wider text-eco-royal mb-1.5">Categoría de participación *</label>
+              <select id="comm-category" class="w-full px-4 py-3 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine text-sm focus:outline-none focus:border-eco-royal">
+                <option value="Compromiso ambiental">Compromiso ambiental</option>
+                <option value="Propuesta ecológica">Propuesta ecológica</option>
+                <option value="Campaña de limpieza">Campaña de limpieza</option>
+                <option value="Experiencia de reciclaje">Experiencia de reciclaje y reutilización</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="comm-location" class="block text-xs font-bold uppercase tracking-wider text-eco-royal mb-1.5">Comunidad / Ciudad (Opcional)</label>
+              <input type="text" id="comm-location" maxlength="60" placeholder="Ej. Parque Central / Escuela / Colonia Norte" class="w-full px-4 py-3 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine placeholder-eco-muted/60 text-sm focus:outline-none focus:border-eco-royal" />
+            </div>
+
+            <div>
+              <label for="comm-message" class="block text-xs font-bold uppercase tracking-wider text-eco-royal mb-1.5">Tu mensaje o propuesta *</label>
+              <textarea id="comm-message" required rows="4" maxlength="400" placeholder="Describe tu compromiso para evitar basureros a cielo abierto, tu idea de reciclaje o actividad comunitaria..." class="w-full px-4 py-3 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine placeholder-eco-muted/60 text-sm focus:outline-none focus:border-eco-royal resize-none"></textarea>
+            </div>
+
+            <button type="submit" id="comm-submit-btn" class="w-full py-3.5 rounded-2xl bg-eco-royal hover:bg-eco-marine text-white font-bold text-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Publicar en el Muro ECO VIDA</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Muro de Publicaciones + Galería Comunitaria -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Filtros del Muro -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-wall-filter="todas" class="wall-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-eco-royal text-white">Todas</button>
+            <button data-wall-filter="Compromiso ambiental" class="wall-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-eco-card text-eco-muted hover:text-eco-marine border border-eco-border">Compromisos</button>
+            <button data-wall-filter="Propuesta ecológica" class="wall-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-eco-card text-eco-muted hover:text-eco-marine border border-eco-border">Propuestas</button>
+            <button data-wall-filter="Campaña de limpieza" class="wall-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-eco-card text-eco-muted hover:text-eco-marine border border-eco-border">Limpieza</button>
+            <button data-wall-filter="Experiencia de reciclaje" class="wall-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-eco-card text-eco-muted hover:text-eco-marine border border-eco-border">Reciclaje</button>
+          </div>
+
+          <!-- Lista de Publicaciones Reales -->
+          <div id="community-posts-list" class="space-y-4">
+            <!-- Renderizado dinámicamente -->
+          </div>
+
+          <!-- Galería Visual de Acciones Ambientales -->
+          <div class="pt-6 border-t border-eco-border">
+            <h4 class="font-display font-bold text-lg text-eco-marine mb-4 flex items-center gap-2">
+              <i data-lucide="camera" class="w-5 h-5 text-eco-royal"></i>
+              <span>Galería de Acciones por la Naturaleza</span>
+            </h4>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="relative rounded-2xl overflow-hidden group h-36 border border-eco-border">
+                <img src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=500&q=80" onerror="this.onerror=null;this.src='https://placehold.co/400x300/2A485E/DCE8F0?text=Jornada+Limpieza';" alt="Limpieza comunitaria" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-eco-marine/85 via-transparent to-transparent flex items-end p-3">
+                  <span class="text-xs font-bold text-white">Jornadas de Limpieza</span>
+                </div>
+              </div>
+              <div class="relative rounded-2xl overflow-hidden group h-36 border border-eco-border">
+                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=500&q=80" onerror="this.onerror=null;this.src='https://placehold.co/400x300/346382/DCE8F0?text=Separacion+Residuos';" alt="Separación de residuos" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-eco-marine/85 via-transparent to-transparent flex items-end p-3">
+                  <span class="text-xs font-bold text-white">Separación Inteligente</span>
+                </div>
+              </div>
+              <div class="relative rounded-2xl overflow-hidden group h-36 col-span-2 sm:col-span-1 border border-eco-border">
+                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=500&q=80" onerror="this.onerror=null;this.src='https://placehold.co/400x300/2F6B56/DCE8F0?text=Reforestacion';" alt="Reforestación y huertos" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-eco-marine/85 via-transparent to-transparent flex items-end p-3">
+                  <span class="text-xs font-bold text-white">Recuperación Verde</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- ===================================================================== -->
+  <!-- 8. INTEGRANTES DEL PROYECTO ("Nuestro equipo" - EDITABLE SIN INVENTAR)-->
+  <!-- ===================================================================== -->
+  <section id="equipo" class="py-20 lg:py-28 bg-eco-mist border-t border-eco-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-eco-card border border-eco-border text-eco-royal text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="user-check" class="w-4 h-4"></i> Autores de la Iniciativa
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-eco-marine mt-3">
+            Nuestro <span class="text-eco-royal">Equipo</span>
+          </h2>
+          <p class="text-eco-muted mt-2 max-w-2xl text-base">
+            Espacio preparado para registrar los nombres completos, fotografías y roles de cada integrante del proyecto ECO VIDA.
+          </p>
+        </div>
+
+        <!-- Botón para Activar/Desactivar Edición en Vivo -->
+        <div class="flex flex-wrap gap-3">
+          <button id="toggle-team-edit" class="px-5 py-3 rounded-2xl bg-eco-card hover:bg-eco-breeze border border-eco-border text-eco-marine font-bold text-sm transition flex items-center gap-2">
+            <i data-lucide="edit-3" class="w-4 h-4 text-eco-royal"></i>
+            <span id="team-edit-label">Personalizar integrantes</span>
+          </button>
+          <button id="add-team-member" class="hidden px-4 py-3 rounded-2xl bg-eco-forest text-white font-bold text-sm hover:bg-eco-marine transition flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i> Agregar tarjeta
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjetas de Integrantes (Con marcadores limpios sin datos ficticios) -->
+      <div id="team-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+    </div>
+  </section>
+  <!-- ===================================================================== -->
+  <!-- 9. CONTACTO                                                           -->
+  <!-- ===================================================================== -->
+  <section id="contacto" class="py-20 lg:py-28 bg-eco-breeze border-t border-eco-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <!-- Información de Contacto y Redes Configurables -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-eco-card border border-eco-border text-eco-royal text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="mail" class="w-4 h-4"></i> Contáctanos
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-eco-marine">
+            Construyamos juntos un entorno más limpio
+          </h2>
+          <p class="text-eco-muted text-base leading-relaxed">
+            ¿Tienes una sugerencia, quieres reportar una iniciativa comunitaria o sumar tu escuela al proyecto <strong class="text-eco-marine">ECO VIDA</strong>? Escríbenos directamente.
+          </p>
+
+          <!-- Correo Editable -->
+          <div class="matte-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-eco-royal">Correo Oficial del Proyecto</span>
+              <button id="edit-contact-config-btn" class="text-xs text-eco-royal hover:underline font-semibold flex items-center gap-1">
+                <i data-lucide="settings" class="w-3.5 h-3.5"></i> Configurar datos
+              </button>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-eco-breeze text-eco-royal flex items-center justify-center shrink-0 border border-eco-border">
+                <i data-lucide="at-sign" class="w-5 h-5"></i>
+              </div>
+              <a id="display-contact-email" href="mailto:contacto@ecovida-proyecto.org" class="text-eco-marine font-semibold text-sm sm:text-base hover:text-eco-royal break-all">
+                contacto@ecovida-proyecto.org
+              </a>
+            </div>
+          </div>
+
+          <!-- Redes Sociales Configurables -->
+          <div class="matte-card rounded-2xl p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-eco-royal block mb-3">Redes Sociales ECO VIDA</span>
+            <div class="flex flex-wrap gap-3">
+              <a id="social-instagram" href="#contacto" data-network="Instagram" class="social-link px-4 py-2.5 rounded-xl bg-eco-smoke border border-eco-border hover:border-eco-royal text-eco-marine text-xs font-bold flex items-center gap-2 transition">
+                <i data-lucide="instagram" class="w-4 h-4 text-eco-royal"></i> Instagram
+              </a>
+              <a id="social-facebook" href="#contacto" data-network="Facebook" class="social-link px-4 py-2.5 rounded-xl bg-eco-smoke border border-eco-border hover:border-eco-royal text-eco-marine text-xs font-bold flex items-center gap-2 transition">
+                <i data-lucide="facebook" class="w-4 h-4 text-eco-electric"></i> Facebook
+              </a>
+              <a id="social-youtube" href="#contacto" data-network="YouTube" class="social-link px-4 py-2.5 rounded-xl bg-eco-smoke border border-eco-border hover:border-eco-royal text-eco-marine text-xs font-bold flex items-center gap-2 transition">
+                <i data-lucide="youtube" class="w-4 h-4 text-eco-forest"></i> YouTube
+              </a>
+            </div>
+          </div>
+
+          <!-- Panel de Configuración Rápida de Correo y Redes -->
+          <div id="contact-config-panel" class="hidden matte-card rounded-2xl p-5 border-eco-royal space-y-3">
+            <h4 class="text-sm font-bold text-eco-marine">Configurar correo y enlaces sociales</h4>
+            <input type="email" id="input-config-email" placeholder="Correo electrónico del proyecto" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine text-xs" />
+            <input type="url" id="input-config-ig" placeholder="URL de Instagram (https://...)" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine text-xs" />
+            <input type="url" id="input-config-fb" placeholder="URL de Facebook (https://...)" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine text-xs" />
+            <input type="url" id="input-config-yt" placeholder="URL de YouTube (https://...)" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine text-xs" />
+            <button id="save-contact-config-btn" class="w-full py-2.5 rounded-xl bg-eco-royal text-white font-bold text-xs hover:bg-eco-marine transition">
+              Guardar configuración
+            </button>
+          </div>
+        </div>
+
+        <!-- Formulario de Contacto y Sugerencias Validado -->
+        <div class="lg:col-span-7 matte-card rounded-3xl p-6 sm:p-8 lg:p-10">
+          <h3 class="font-display font-bold text-2xl text-eco-marine mb-2">Envíanos un mensaje o sugerencia</h3>
+          <p class="text-eco-muted text-sm mb-6">Todos los campos marcados con * son obligatorios.</p>
+
+          <form id="contact-form" novalidate class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-eco-royal mb-1.5">Nombre completo *</label>
+                <input type="text" id="contact-name" required placeholder="Tu nombre" class="w-full px-4 py-3.5 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine placeholder-eco-muted/60 text-sm focus:outline-none focus:border-eco-royal" />
+                <p id="err-contact-name" class="hidden text-xs text-rose-700 mt-1">Por favor ingresa tu nombre (mínimo 2 caracteres).</p>
+              </div>
+              <div>
+                <label for="contact-email" class="block text-xs font-bold uppercase tracking-wider text-eco-royal mb-1.5">Correo electrónico *</label>
+                <input type="email" id="contact-email" required placeholder="tu@correo.com" class="w-full px-4 py-3.5 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine placeholder-eco-muted/60 text-sm focus:outline-none focus:border-eco-royal" />
+                <p id="err-contact-email" class="hidden text-xs text-rose-700 mt-1">Ingresa un correo electrónico válido.</p>
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-subject" class="block text-xs font-bold uppercase tracking-wider text-eco-royal mb-1.5">Motivo del mensaje *</label>
+              <select id="contact-subject" class="w-full px-4 py-3.5 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine text-sm focus:outline-none focus:border-eco-royal">
+                <option value="Sugerencia para ECO VIDA">Sugerencia para ECO VIDA</option>
+                <option value="Propuesta de campaña ambiental">Propuesta de campaña ambiental</option>
+                <option value="Alianza escolar o comunitaria">Alianza escolar o comunitaria</option>
+                <option value="Consulta general">Consulta general</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="contact-message" class="block text-xs font-bold uppercase tracking-wider text-eco-royal mb-1.5">Mensaje o sugerencia *</label>
+              <textarea id="contact-message" required rows="4" placeholder="Escribe aquí tus ideas, comentarios o propuestas..." class="w-full px-4 py-3.5 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine placeholder-eco-muted/60 text-sm focus:outline-none focus:border-eco-royal resize-none"></textarea>
+              <p id="err-contact-message" class="hidden text-xs text-rose-700 mt-1">El mensaje debe contener al menos 10 caracteres.</p>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-eco-royal hover:bg-eco-marine text-white font-bold text-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="mail-check" class="w-5 h-5"></i>
+              <span>Enviar mensaje a ECO VIDA</span>
+            </button>
+          </form>
+
+          <!-- Mensaje de Agradecimiento tras Envío Exitoso -->
+          <div id="contact-success-box" class="hidden mt-6 rounded-2xl bg-emerald-100/65 border border-emerald-300/80 p-6 text-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-eco-forest/15 text-eco-forest flex items-center justify-center mx-auto">
+              <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+            </div>
+            <h4 class="font-display font-bold text-xl text-eco-marine">¡Gracias por comunicarte con ECO VIDA!</h4>
+            <p class="text-eco-muted text-sm max-w-md mx-auto">
+              Hemos registrado tu mensaje y sugerencia correctamente. Tu participación fortalece nuestra misión de cuidar la Tierra.
+            </p>
+            <button id="reset-contact-btn" class="px-5 py-2 rounded-xl bg-eco-card border border-eco-border text-eco-royal text-xs font-bold hover:text-eco-marine transition">
+              Enviar otro mensaje
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ <!-- ===================================================================== -->
+  <!-- FOOTER SERENO EN AZUL MARINO MATE                                    -->
+  <!-- ===================================================================== -->
+  <footer class="bg-eco-marine text-slate-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-eco-royal flex items-center justify-center text-white font-display font-extrabold">
+            EV
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-lg text-white">ECO VIDA</span>
+            <p class="text-xs text-sky-200">“Cuidar la Tierra es proteger la vida”</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-5 text-xs text-slate-200">
+          <a href="#inicio" class="hover:text-white transition">Inicio</a>
+          <a href="#problematica" class="hover:text-white transition">Basureros a Cielo Abierto</a>
+          <a href="#soluciones" class="hover:text-white transition">10 Soluciones</a>
+          <a href="#ecoactivate" class="hover:text-white transition">EcoActívate</a>
+          <a href="#comunidad" class="hover:text-white transition">Comunidad</a>
+          <a href="#equipo" class="hover:text-white transition">Equipo</a>
+        </div>
+
+        <p class="text-xs text-slate-300/80 text-center md:text-right">
+          © <span id="current-year"></span> Proyecto Ambiental ECO VIDA. Todos los derechos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+<!-- ===================================================================== -->
+  <!-- LÓGICA COMPLETA DE LA PLATAFORMA (FIREBASESYNC + INTERACTIVIDAD)      -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // -----------------------------------------------------------------------
+    // UTILIDAD: NOTIFICACIONES TOAST SERENAS EN AZUL MATE (SIN ALERT)
+    // -----------------------------------------------------------------------
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-eco-card border-eco-forest text-eco-marine shadow-md',
+        error: 'bg-eco-card border-rose-600 text-eco-marine shadow-md',
+        info: 'bg-eco-card border-eco-royal text-eco-marine shadow-md'
+      };
+      const icons = {
+        success: 'check-circle',
+        error: 'alert-circle',
+        info: 'info'
+      };
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border transition-all duration-300 translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <i data-lucide="${icons[type] || 'info'}" class="w-5 h-5 shrink-0 ${type === 'success' ? 'text-eco-forest' : type === 'error' ? 'text-rose-600' : 'text-eco-royal'}"></i>
+        <p class="text-xs sm:text-sm font-medium leading-snug">${message}</p>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    // -----------------------------------------------------------------------
+    // 1. NAVEGACIÓN MÓVIL Y AÑO ACTUAL
+    // -----------------------------------------------------------------------
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // -----------------------------------------------------------------------
+    // 2. EXPLORADOR DE PROBLEMÁTICA AMBIENTAL (5 DIMENSIONES)
+    // -----------------------------------------------------------------------
+    const impactData = {
+      suelo: {
+        title: "Contaminación y Degradación del Suelo",
+        badge: "Lixiviados y Metales Pesados",
+        desc: "Cuando la lluvia atraviesa las montañas de basura sin impermeabilización, se genera un líquido oscuro y altamente tóxico llamado lixiviado. Este líquido arrastra metales pesados (plomo, mercurio, cadmio), solventes y bacterias directamente hacia la tierra.",
+        points: [
+          "Pérdida irreversible de la fertilidad agrícola y microorganismos benéficos del suelo.",
+          "Acumulación de microplásticos que alteran la estructura física de la tierra.",
+          "Inestabilidad del terreno y riesgo de deslizamientos en laderas o barrancas."
+        ],
+        img: "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=800&q=80",
+        fallback: "https://placehold.co/700x450/2A485E/DCE8F0?text=Contaminacion+del+Suelo"
+      },
+      agua: {
+        title: "Contaminación de Ríos, Lagos y Acuíferos",
+        badge: "Amenaza al Agua Dulce",
+        desc: "Los lixiviados se infiltran en el subsuelo hasta alcanzar los mantos freáticos que abastecen pozos de agua potable, mientras que las lluvias arrastran plásticos y desechos hacia arroyos, ríos y océanos.",
+        points: [
+          "Contaminación química y bacteriológica de fuentes de agua para consumo humano.",
+          "Eutrofización: exceso de nutrientes orgánicos que agota el oxígeno del agua y mata peces.",
+          "Fragmentación de plásticos en microplásticos que ingresan en la cadena alimentaria marina."
+        ],
+        img: "https://images.unsplash.com/photo-1621451537084-482c73073a0f?auto=format&fit=crop&w=800&q=80",
+        fallback: "https://placehold.co/700x450/346382/DCE8F0?text=Contaminacion+del+Agua"
+      },
+      aire: {
+        title: "Contaminación del Aire y Crisis Climática",
+        badge: "Metano y Quemas Tóxicas",
+        desc: "La descomposición sin oxígeno de los residuos orgánicos enterrados bajo toneladas de basura produce grandes cantidades de gas metano (CH₄). Además, los incendios espontáneos o provocados liberan humo tóxico.",
+        points: [
+          "Emisión de metano, un potente gas de efecto invernadero que acelera el calentamiento global.",
+          "La quema de plásticos libera dioxinas, furanos y partículas finas PM2.5 altamente cancerígenas.",
+          "Olores fétidos permanentes que deterioran la calidad de vida en kilómetros a la redonda."
+        ],
+        img: "https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&w=800&q=80",
+        fallback: "https://placehold.co/700x450/3D6F8E/DCE8F0?text=Contaminacion+del+Aire"
+      },
+      fauna: {
+        title: "Afectaciones a Animales y Ecosistemas",
+        badge: "Pérdida de Biodiversidad",
+        desc: "Los basureros a cielo abierto invaden hábitats naturales y atraen fauna silvestre en busca de alimento, exponiéndola a trampas mortales e intoxicaciones.",
+        points: [
+          "Ingestión de bolsas plásticas, ligas y objetos cortantes por aves, mamíferos y reptiles.",
+          "Enredos físicos que impiden volar, nadar o desplazarse a especies locales.",
+          "Desplazamiento de especies nativas y proliferación de fauna nociva como ratas y mosquitos."
+        ],
+        img: "https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=800&q=80",
+        fallback: "https://placehold.co/700x450/2F6B56/DCE8F0?text=Fauna+y+Ecosistemas"
+      },
+      comunidad: {
+        title: "Consecuencias en la Salud y Comunidades",
+        badge: "Justicia Ambiental y Salud Pública",
+        desc: "Las poblaciones cercanas a vertederos abiertos sufren directamente las consecuencias sanitarias, económicas y sociales del abandono ambiental.",
+        points: [
+          "Incremento de enfermedades respiratorias, infecciones gastrointestinales y afecciones dermatológicas.",
+          "Proliferación de vectores transmisores de enfermedades como dengue, zika y leptospirosis.",
+          "Obstrucción de drenajes y alcantarillas por basura arrastrada, provocando inundaciones urbanas."
+        ],
+        img: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80",
+        fallback: "https://placehold.co/700x450/2A485E/DCE8F0?text=Salud+y+Comunidades"
+      }
+    };
+
+    function renderImpact(key) {
+      const item = impactData[key];
+      const container = document.getElementById('impact-content');
+      container.innerHTML = `
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-eco-breeze border border-eco-border text-eco-royal text-xs font-bold uppercase tracking-wider">
+            ${item.badge}
+          </span>
+          <h4 class="font-display font-bold text-2xl sm:text-3xl text-eco-marine">${item.title}</h4>
+          <p class="text-eco-muted text-sm sm:text-base leading-relaxed">${item.desc}</p>
+          <ul class="space-y-2.5 pt-2">
+            ${item.points.map(pt => `
+              <li class="flex items-start gap-2.5 text-sm text-eco-ink">
+                <i data-lucide="alert-circle" class="w-4 h-4 text-eco-royal shrink-0 mt-1"></i>
+                <span>${pt}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden border border-eco-border shadow-sm h-64 sm:h-72">
+            <img src="${item.img}" onerror="this.onerror=null;this.src='${item.fallback}';" alt="${item.title}" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    document.querySelectorAll('.impact-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.impact-tab-btn').forEach(b => {
+          b.className = 'impact-tab-btn flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-bold text-sm transition bg-eco-smoke text-eco-muted hover:text-eco-marine border border-eco-border';
+        });
+        btn.className = 'impact-tab-btn active-impact flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-bold text-sm transition bg-eco-royal text-white shadow-sm';
+        renderImpact(btn.dataset.impact);
+      });
+    });
+    renderImpact('suelo');
+
+    // -----------------------------------------------------------------------
+    // 3. SOLUCIONES Y ESTRATEGIAS INNOVADORAS (LAS 10 ESTRATEGIAS COMPLETAS)
+    // -----------------------------------------------------------------------
+    const solutionsList = [
+      {
+        id: 1,
+        category: "tecnologia",
+        icon: "cpu",
+        name: "Estaciones inteligentes para separar residuos",
+        desc: "Módulos urbanos equipados con señalética clara, compartimentos diferenciados y sensores de llenado para optimizar la recolección selectiva.",
+        how: "Se instalan en plazas, escuelas y avenidas; los usuarios depositan papel, plástico, metal y orgánicos por separado mientras los sensores notifican cuando un contenedor alcanza el 80% de capacidad.",
+        materials: "Contenedores modulares resistentes a la intemperie, código de colores estandarizado, sensores ultrasónicos IoT y panel solar pequeño.",
+        benefits: "Evita el desbordamiento de basura en las calles, mejora la pureza del material reciclable y optimiza las rutas de recolección.",
+        example: "Implementación de islas ecológicas solares en campus universitarios y parques metropolitanos."
+      },
+      {
+        id: 2,
+        category: "comunidad",
+        icon: "map-pin",
+        name: "Puntos comunitarios de reciclaje",
+        desc: "Centros vecinales limpios y organizados donde las familias entregan sus residuos reciclables previamente separados y limpios.",
+        how: "La comunidad designa un espacio accesible (centro comunitario o escuela) con horarios definidos donde voluntarios o recicladores locales reciben y pesan los materiales.",
+        materials: "Sacos o contenedores identificados (PET, cartón, aluminio, vidrio), báscula básica y bitácora de registro.",
+        benefits: "Impide que los materiales aprovechables terminen en basureros a cielo abierto y dignifica el trabajo de reciclaje local.",
+        example: "Jornadas sabatinas de acopio vecinal con intercambio por plantas o insumos básicos."
+      },
+      {
+        id: 3,
+        category: "aprovechamiento",
+        icon: "box",
+        name: "Elaboración de ecoladrillos",
+        desc: "Botellas plásticas PET rellenas a presión con plásticos limpios, secos y no reciclables (envolturas, bolsas) hasta alcanzar alta compactación.",
+        how: "Se lava y seca una botella PET, se introducen empaques plásticos limpios empujándolos con una varilla hasta que la botella no se deforme al pisarla.",
+        materials: "Botellas PET limpias y secas, residuos plásticos flexibles limpios (sin restos de comida ni pilas) y una varilla compactadora.",
+        benefits: "Aísla cientos de gramos de plástico ligero que de otro modo volarían en tiraderos abiertos, convirtiéndolos en bloques de construcción.",
+        example: "Construcción de bancas comunitarias, jardineras escolares y muros divisorios de huertos."
+      },
+      {
+        id: 4,
+        category: "aprovechamiento",
+        icon: "sprout",
+        name: "Compostaje de residuos orgánicos",
+        desc: "Transformación biológica controlada de restos de frutas, verduras y hojarasca en abono natural rico en nutrientes.",
+        how: "Se alternan capas de residuos húmedos (cáscaras, café) con material seco (hojas secas, aserrín, cartón sin tinta) manteniendo aireación y humedad.",
+        materials: "Compostera ventilada o caja de madera, restos vegetales crudos, hojas secas y tierra negra.",
+        benefits: "Reduce hasta en un 45% el volumen de basura doméstica y elimina la principal fuente de lixiviados y gas metano en vertederos.",
+        example: "Composteros comunitarios en jardines vecinales que producen fertilizante para árboles urbanos."
+      },
+      {
+        id: 5,
+        category: "comunidad",
+        icon: "users",
+        name: "Campañas de limpieza comunitaria",
+        desc: "Brigadas organizadas de ciudadanos para sanear barrancas, ríos, parques y terrenos baldíos afectados por tiraderos clandestinos.",
+        how: "Se mapea un punto crítico, se convoca a vecinos, se clasifica lo recolectado durante la jornada y se coloca señalética preventiva al finalizar.",
+        materials: "Guantes de carnaza o látex grueso, costales resistentes, pinzas recolectoras, botiquín e hidratación.",
+        benefits: "Recupera espacios públicos degradados de inmediato y fortalece el sentido de pertenencia y vigilancia vecinal.",
+        example: "Brigadas mensuales de limpieza en riberas de ríos urbanos y áreas naturales protegidas."
+      },
+      {
+        id: 6,
+        category: "aprovechamiento",
+        icon: "scissors",
+        name: "Reutilización creativa de materiales",
+        desc: "Rediseño artesanal y funcional (upcycling) de objetos descartados como madera, llantas, frascos y textiles para darles una segunda vida útil.",
+        how: "Se seleccionan materiales en buen estado, se higienizan y se transforman mediante talleres prácticos en mobiliario, macetas o herramientas.",
+        materials: "Envases de vidrio, tarimas de madera, neumáticos fuera de uso, pinturas ecológicas y herramientas básicas.",
+        benefits: "Disminuye la demanda de materias primas vírgenes y fomenta el emprendimiento verde juvenil.",
+        example: "Talleres juveniles de creación de luminarias con frascos y mobiliario urbano con tarimas recuperadas."
+      },
+      {
+        id: 7,
+        category: "tecnologia",
+        icon: "smartphone",
+        name: "Sistemas digitales para reportar acumulaciones",
+        desc: "Herramientas web y móviles de mapeo ciudadano para geolocalizar basureros clandestinos y dar seguimiento hasta su limpieza.",
+        how: "Cualquier ciudadano toma una fotografía, marca la ubicación exacta y describe el tipo de residuo para alertar a brigadas o autoridades.",
+        materials: "Teléfono inteligente o computadora con acceso a internet y plataforma digital de reporte ciudadano.",
+        benefits: "Permite detectar focos de contaminación en etapa temprana antes de que crezcan de forma incontrolable.",
+        example: "Mapas colaborativos de monitoreo ambiental gestionados por observatorios ciudadanos."
+      },
+      {
+        id: 8,
+        category: "educacion",
+        icon: "graduation-cap",
+        name: "Educación ambiental en escuelas",
+        desc: "Programas prácticos donde estudiantes aprenden consumo responsable, separación de residuos y cuidado de ecosistemas desde el aula.",
+        how: "Integración de patrullas ecológicas estudiantiles, estaciones de separación en patios y retos intergrupales de reducción de plásticos.",
+        materials: "Guías didácticas, estaciones de separación escolar, material audiovisual y bitácoras de seguimiento.",
+        benefits: "Forma hábitos sostenibles duraderos que los estudiantes replican directamente en sus hogares.",
+        example: "Escuelas 'Cero Basura' que reemplazan desechables en cafeterías por vajilla reutilizable."
+      },
+      {
+        id: 9,
+        category: "comunidad",
+        icon: "trees",
+        name: "Jardines y espacios verdes con material reutilizado",
+        desc: "Reconversión de antiguos puntos de acumulación de basura en jardines polinizadores y huertos urbanos usando estructuras recicladas.",
+        how: "Tras limpiar un terreno baldío, se delimitan camas de cultivo con ecoladrillos, llantas o madera recuperada y se siembran plantas nativas.",
+        materials: "Ecoladrillos, llantas pintadas, tierra preparada con composta, plantas nativas y letreros educativos.",
+        benefits: "Elimina definitivamente el basurero clandestino porque la comunidad protege un espacio vivo y hermoso.",
+        example: "Transformación de esquinas usadas como tiraderos en jardines para mariposas y abejas."
+      },
+      {
+        id: 10,
+        category: "aprovechamiento",
+        icon: "repeat",
+        name: "Programas de intercambio y aprovechamiento",
+        desc: "Mercados de trueque ecológico donde los residuos reciclables limpios se intercambian por productos básicos, útiles escolares o abono.",
+        how: "Se establece una tabla de equivalencias por kilogramo de residuo separado; los participantes acumulan puntos canjeables.",
+        materials: "Báscula, vales o registro digital de puntos, espacio de acopio y catálogo de productos de intercambio.",
+        benefits: "Brinda un incentivo tangible inmediato para que las familias valoren los residuos como recursos.",
+        example: "Ferias comunitarias 'Mercado del Trueque Verde' organizadas cada mes en plazas públicas."
+      }
+    ];
+
+    function renderSolutions(filterCat = 'todas', searchTerm = '') {
+      const grid = document.getElementById('solutions-grid');
+      const term = searchTerm.toLowerCase().trim();
+      const filtered = solutionsList.filter(s => {
+        const matchCat = filterCat === 'todas' || s.category === filterCat;
+        const matchText = !term || s.name.toLowerCase().includes(term) || s.desc.toLowerCase().includes(term);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-eco-muted">No se encontraron estrategias con ese criterio de búsqueda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => `
+        <article class="matte-card rounded-3xl p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-eco-breeze border border-eco-border text-eco-royal flex items-center justify-center group-hover:bg-eco-royal group-hover:text-white transition">
+                <i data-lucide="${s.icon}" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold text-eco-muted bg-eco-smoke px-3 py-1 rounded-full border border-eco-border">
+                Estrategia #${String(s.id).padStart(2, '0')}
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-eco-marine group-hover:text-eco-royal transition">${s.name}</h3>
+            <p class="text-eco-muted text-sm mt-2.5 leading-relaxed">${s.desc}</p>
+          </div>
+
+          <div class="pt-5 mt-5 border-t border-eco-border flex items-center justify-between">
+            <span class="text-xs text-eco-forest font-semibold flex items-center gap-1">
+              <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Aplicable hoy
+            </span>
+            <butt
+onclick="openSolutionModal(${s.id})" class="px-4 py-2 rounded-xl bg-eco-smoke hover:bg-eco-royal text-eco-royal hover:text-white border border-eco-border font-bold text-xs transition">
+              Ver ficha completa →
+            </button>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    window.openSolutionModal = function(id) {
+      const s = solutionsList.find(item => item.id === id);
+      if (!s) return;
+      const modal = document.getElementById('solution-modal');
+      const body = document.getElementById('solution-modal-body');
+      body.innerHTML = `
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-2xl bg-eco-royal text-white flex items-center justify-center">
+            <i data-lucide="${s.icon}" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-eco-royal">Estrategia #${s.id}</span>
+            <h3 class="font-display font-extrabold text-2xl text-eco-marine">${s.name}</h3>
+          </div>
+        </div>
+        <p class="text-eco-muted text-sm sm:text-base leading-relaxed mb-6">${s.desc}</p>
+        <div class="space-y-4">
+          <div class="bg-eco-smoke p-4 rounded-2xl border border-eco-border">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-eco-royal mb-1">¿Cómo funciona?</h4>
+            <p class="text-sm text-eco-ink leading-relaxed">${s.how}</p>
+          </div>
+          <div class="bg-eco-smoke p-4 rounded-2xl border border-eco-border">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-eco-electric mb-1">Materiales necesarios</h4>
+            <p class="text-sm text-eco-ink leading-relaxed">${s.materials}</p>
+          </div>
+          <div class="bg-emerald-100/60 p-4 rounded-2xl border border-emerald-300/80">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-eco-forest mb-1">Beneficios ambientales</h4>
+                                                                                                                     <p class="text-sm text-eco-ink leading-relaxed">${s.benefits}</p>
+          </div>
+          <div class="bg-eco-breeze p-4 rounded-2xl border border-eco-border">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-eco-marine mb-1">Ejemplo real de aplicación</h4>
+            <p class="text-sm text-eco-ink leading-relaxed">${s.example}</p>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    };
+
+    document.getElementById('close-solution-modal').addEventListener('click', () => {
+      const modal = document.getElementById('solution-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    document.getElementById('solution-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'solution-modal') {
+        e.target.classList.add('hidden');
+        e.target.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('solution-search').addEventListener('input', (e) => {
+      renderSolutions(document.getElementById('solution-filter').value, e.target.value);
+    });
+    document.getElementById('solution-filter').addEventListener('change', (e) => {
+      renderSolutions(e.target.value, document.getElementById('solution-search').value);
+    });
+    renderSolutions();
+renderSolutions();
+
+    // -----------------------------------------------------------------------
+    // 4. ECOACTÍVATE: NAVEGACIÓN ENTRE LAS 6 ACTIVIDADES
+    // -----------------------------------------------------------------------
+    document.querySelectorAll('.act-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.act-tab-btn').forEach(b => {
+          b.className = 'act-tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 bg-eco-card text-eco-muted hover:text-eco-marine border border-eco-border transition';
+        });
+        btn.className = 'act-tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 bg-eco-royal text-white shadow-sm transition';
+
+        document.querySelectorAll('.activity-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`panel-${btn.dataset.act}`).classList.remove('hidden');
+        if (btn.dataset.act === 'ruleta') drawWheel();
+      });
+    });
+
+    // --- A. QUIZ ECOLÓGICO (8 PREGUNTAS) ---
+    const quizQuestions = [
+      {
+        q: "¿Qué es el líquido tóxico que se forma cuando la lluvia atraviesa la basura acumulada en un vertedero a cielo abierto?",
+        options: ["Agua destilada", "Lixiviado", "Condensado limpio", "Vapor mineral"],
+        answer: 1,
+        feedback: "¡Correcto! Los lixiviados arrastran metales pesados y sustancias tóxicas que contaminan el suelo y los mantos acuíferos."
+      },
+      {
+        q: "¿Cuál es el principal gas de efecto invernadero que se genera cuando los residuos orgánicos se descomponen sin oxígeno bajo montañas de basura?",
+        options: ["Oxígeno puro", "Helio", "Gas metano (CH₄)", "Argón"],
+        answer: 2,
+        feedback: "¡Exacto! El metano es un gas de efecto invernadero mucho más potente que el CO₂ a corto plazo, pero se evita haciendo composta."
+      },
+      {
+        q: "¿Qué porcentaje aproximado de los residuos sólidos municipales del mundo está compuesto por materia orgánica aprovechable?",
+        options: ["Alrededor del 44%", "Menos del 5%", "Exactamente 95%", "0%"],
+        answer: 0,
+        feedback: "¡Muy bien! Según el Banco Mundial, cerca del 44% de los residuos globales son orgánicos y pueden transformarse en abono."
+      },
+      {
+        q: "¿Qué materiales deben introducirse dentro de un ecoladrillo?",
+        options: ["Pilas, vidrio roto y restos de comida", "Plásticos flexibles limpios y secos compactados en una botella PET", "Tierra mojada y hojas", "Latas de aluminio con líquido"],
+        answer: 1,
+        feedback: "¡Correcto! Los ecoladrillos solo llevan plásticos limpios y secos (sin orgánicos ni pilas) bien compactados en una botella PET."
+      },
+      {
+        q: "¿Por qué es peligroso quemar basura en tiraderos a cielo abierto?",
+        options: ["Porque mejora la calidad del aire", "Porque libera dioxinas, furanos y partículas tóxicas que dañan los pulmones", "Porque convierte el plástico en agua", "No tiene ningún efecto"],
+        answer: 1,
+        feedback: "¡Así es! La quema a cielo abierto emite compuestos cancerígenos y partículas finas sumamente dañinas para la salud."
+      },
+      {
+        q: "¿Cuál es la primera acción más efectiva en la jerarquía de gestión de residuos?",
+        options: ["Enterrar toda la basura", "Reducir y evitar productos desechables innecesarios", "Quemar los empaques", "Mezclar todos los desechos"],
+        answer: 1,
+        feedback: "¡Excelente! El mejor residuo es el que no se genera: reducir y reutilizar siempre van antes que reciclar."
+      },
+      {
+        q: "¿Qué sucede cuando se mezcla basura orgánica húmeda con papel y cartón limpios?",
+        options: ["El cartón se vuelve más resistente", "El papel y cartón se contaminan y pierden su valor para reciclarse", "Se crea composta instantánea", "No pasa nada"],
+        answer: 1,
+        feedback: "¡Correcto! Separar desde el origen evita que los líquidos orgánicos arruinen materiales reciclables como el papel y el cartón."
+      },
+      {
+        q: "¿Cómo ayuda un jardín comunitario a erradicar un basurero clandestino?",
+        options: ["Atrayendo más basura", "Recuperando el espacio con vida y vigilancia vecinal para que nadie vuelva a tirar desechos", "Bloqueando la luz solar", "No tiene relación"],
+        answer: 1,
+        feedback: "¡Exacto! Cuando una comunidad transforma un punto sucio en un jardín vivo, el sentido de pertenencia impide que vuelva a convertirse en tiradero."
+      }
+    ];
+
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuiz() {
+      const body = document.getElementById('quiz-body');
+      document.getElementById('quiz-progress-badge').textContent = `Pregunta ${Math.min(quizIdx + 1, quizQuestions.length)} de ${quizQuestions.length}`;
+      document.getElementById('quiz-score-badge').textContent = `Puntos: ${quizScore}`;
+
+      if (quizIdx >= quizQuestions.length) {
+        const pct = Math.round((quizScore / quizQuestions.length) * 100);
+        body.innerHTML = `
+          <div class="text-center py-6 space-y-5">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-100/80 border border-emerald-300/80 text-eco-forest flex items-center justify-center mx-auto">
+              <i data-lucide="trophy" class="w-9 h-9"></i>
+            </div>
+            <h4 class="font-display font-extrabold text-3xl text-eco-marine">¡Quiz Completado!</h4>
+            <p class="text-lg text-eco-royal font-bold">Obtuviste ${quizScore} de ${quizQuestions.length} respuestas correctas (${pct}%)</p>
+            <p class="text-eco-muted text-sm max-w-lg mx-auto">
+              ${pct >= 75 ? '¡Excelente dominio ambiental! Estás listo para liderar acciones contra los basureros a cielo abierto en tu comunidad.' : '¡Buen esfuerzo! Repasa la sección de Problemática y Soluciones para dominar todos los conceptos.'}
+            </p>
+            <button id="restart-quiz-btn" class="px-6 py-3 rounded-2xl bg-eco-royal hover:bg-eco-marine text-white font-bold text-sm transition">
+              Volver a intentar el Quiz
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        document.getElementById('restart-quiz-btn').addEventListener('click', () => {
+          quizIdx = 0;
+          quizScore = 0;
+          quizAnswered = false;
+          renderQuiz();
+        });
+        return;
+      }
+
+      const item = quizQuestions[quizIdx];
+      quizAnswered = false;
+      body.innerHTML = `
+        <h4 class="font-display font-bold text-lg sm:text-xl text-eco-marine mb-5 leading-snug">${quizIdx + 1}. ${item.q}</h4>
+        <div class="space-y-3" id="quiz-options">
+          ${item.options.map((opt, idx) => `
+            <button data-opt="${idx}" class="quiz-opt-btn w-full text-left px-5 py-4 rounded-2xl bg-eco-smoke hover:bg-eco-breeze border border-eco-border text-eco-ink font-medium text-sm sm:text-base transition flex items-center justify-between gap-3">
+              <span>${opt}</span>
+              <span class="w-6 h-6 rounded-full border border-eco-sky flex items-center justify-center text-xs text-eco-royal shrink-0">${String.fromCharCode(65 + idx)}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-2xl text-sm"></div>
+        <div class="mt-6 flex justify-end">
+          <button id="quiz-next-btn" class="hidden px-6 py-3 rounded-xl bg-eco-royal hover:bg-eco-marine text-white font-bold text-sm transition">
+            Siguiente pregunta →
+          </button>
+        </div>
+      `;
+document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          const chosen = parseInt(btn.dataset.opt, 10);
+          const isCorrect = chosen === item.answer;
+          if (isCorrect) quizScore++;
+
+          document.querySelectorAll('.quiz-opt-btn').forEach((b, i) => {
+            b.disabled = true;
+            if (i === item.answer) {
+              b.className = 'quiz-opt-btn w-full text-left px-5 py-4 rounded-2xl bg-emerald-100/75 border-2 border-eco-forest text-eco-forest font-bold text-sm sm:text-base flex items-center justify-between gap-3';
+            } else if (i === chosen && !isCorrect) {
+              b.className = 'quiz-opt-btn w-full text-left px-5 py-4 rounded-2xl bg-rose-100/75 border-2 border-rose-600 text-rose-900 font-medium text-sm sm:text-base flex items-center justify-between gap-3';
+            }
+          });
+
+          const fb = document.getElementById('quiz-feedback');
+          fb.className = `mt-5 p-4 rounded-2xl text-sm border ${isCorrect ? 'bg-emerald-100/65 border-emerald-300/80 text-eco-forest' : 'bg-amber-100/70 border-amber-300/80 text-amber-950'}`;
+          fb.textContent = item.feedback;
+          fb.classList.remove('hidden');
+
+          document.getElementById('quiz-score-badge').textContent = `Puntos: ${quizScore}`;
+          document.getElementById('quiz-next-btn').classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('quiz-next-btn').addEventListener('click', () => {
+        quizIdx++;
+        renderQuiz();
+      });
+    }
+    renderQuiz();
+
+    // --- B. CLASIFICA LOS RESIDUOS (DRAG & DROP + TAP MÓVIL) ---
+    const trashItemsData = [
+      { id: 't1', label: 'Cáscara de plátano', type: 'organico' },
+      { id: 't2', label: 'Botella PET limpia', type: 'reciclable' },
+      { id: 't3', label: 'Papel higiénico usado', type: 'noreciclable' },
+      { id: 't4', label: 'Caja de cartón seca', type: 'reciclable' },
+      { id: 't5', label: 'Restos de café y frutas', type: 'organico' },
+      { id: 't6', label: 'Lata de aluminio', type: 'reciclable' },
+      { id: 't7', label: 'Unicel con grasa', type: 'noreciclable' },
+      { id: 't8', label: 'Hojas secas de jardín', type: 'organico' },
+      { id: 't9', label: 'Frasco de vidrio', type: 'reciclable' },
+      { id: 't10', label: 'Envoltura metalizada sucia', type: 'noreciclable' },
+      { id: 't11', label: 'Cáscaras de huevo', type: 'organico' },
+      { id: 't12', label: 'Colilla de cigarro', type: 'noreciclable' }
+    ];
+
+    let selectedTrashId = null;
+    let sortedCount = 0;
+
+    function initSortGame() {
+      selectedTrashId = null;
+      sortedCount = 0;
+      document.getElementById('sort-score').textContent = `Aciertos: 0 / ${trashItemsData.length}`;
+      ['organico', 'reciclable', 'noreciclable'].forEach(bin => {
+        document.getElementById(`bin-list-${bin}`).innerHTML = '';
+      });
+
+      const pool = document.getElementById('trash-pool');
+      const shuffled = [...trashItemsData].sort(() => Math.random() - 0.5);
+      pool.innerHTML = shuffled.map(item => `
+        <div 
+          id="${item.id}" 
+          draggable="true" 
+          data-type="${item.type}"
+          class="drag-item px-3.5 py-2 rounded-xl bg-eco-card hover:bg-eco-breeze border border-eco-border text-eco-marine text-xs sm:text-sm font-semibold shadow-sm transition"
+        >
+          ${item.label}
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.drag-item').forEach(el => {
+        el.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', el.id);
+          selectedTrashId = el.id;
+        });
+        el.addEventListener('click', () => {
+          document.querySelectorAll('.drag-item').forEach(i => i.classList.remove('ring-2', 'ring-eco-royal', 'bg-eco-breeze'));
+          if (selectedTrashId === el.id) {
+            selectedTrashId = null;
+          } else {
+            selectedTrashId = el.id;
+            el.classList.add('ring-2', 'ring-eco-royal', 'bg-eco-breeze');
+          }
+        });
+      });
+    }
+
+    function handleDropToBin(itemId, targetBin) {
+      const el = document.getElementById(itemId);
+      if (!el) return;
+      const correctBin = el.dataset.type;
+      if (correctBin === targetBin) {
+        const chip = document.createElement('span');
+        chip.className = 'px-2.5 py-1 rounded-lg bg-eco-card border border-eco-border text-eco-marine text-xs font-medium';
+        chip.textContent = `✓ ${el.textContent.trim()}`;
+        document.getElementById(`bin-list-${targetBin}`).appendChild(chip);
+        el.remove();
+        selectedTrashId = null;
+        sortedCount++;
+        document.getElementById('sort-score').textContent = `Aciertos: ${sortedCount} / ${trashItemsData.length}`;
+        if (sortedCount === trashItemsData.length) {
+          showToast('¡Felicidades! Clasificaste los 12 residuos correctamente.', 'success');
+        }
+      } else {
+        showToast(`"${el.textContent.trim()}" no corresponde a ese contenedor. ¡Intenta de nuevo!`, 'error');
+      }
+    }
+
+    document.querySelectorAll('.drop-zone').forEach(zone => {
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('drag-over');
+      });
+      zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('drag-over');
+        const id = e.dataTransfer.getData('text/plain') || selectedTrashId;
+        if (id) handleDropToBin(id, zone.dataset.bin);
+      });
+      zone.addEventListener('click', () => {
+        if (selectedTrashId) {
+          handleDropToBin(selectedTrashId, zone.dataset.bin);
+        }
+      });
+    });
+
+    document.getElementById('reset-sort-btn').addEventListener('click', initSortGame);
+    initSortGame();
+
+    // --- C. RULETA ECOLÓGICA (CANVAS EN TONOS AZULES MATES Y VERDE BOSQUE) ---
+    const wheelSlices = [
+      { label: "Cero Plástico", color: "#2A485E", task: "Evita hoy cualquier botella, popote o bolsa de plástico de un solo uso." },
+      { label: "Ecoladrillo", color: "#3D6F8E", task: "Inicia una botella PET rellena con plásticos limpios y secos para construir un ecoladrillo." },
+      { label: "Ahorra Agua", color: "#346382", task: "Reduce tu ducha a 5 minutos y cierra la llave mientras te cepillas los dientes." },
+      { label: "Separa Hoy", color: "#4B856F", task: "Coloca al menos 2 botes diferenciados en casa: uno para orgánicos y otro para reciclables." },
+      { label: "Rescata 5", color: "#5C8FB0", task: "Recoge 5 residuos que encuentres tirados en tu calle o parque y deposítalos en su lugar." },
+      { label: "Composta", color: "#2F6B56", task: "Separa las cáscaras de frutas y verduras de hoy para iniciar abono orgánico." }
+    ];
+
+    let wheelAngle = 0;
+    let isSpinning = false;
+
+    function drawWheel() {
+      const canvas = document.getElementById('eco-wheel-canvas');
+      if (!canvas) return;
+      const size = 320;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const cx = size / 2;
+      const cy = size / 2;
+      const r = size / 2 - 4;
+      const arc = (2 * Math.PI) / wheelSlices.length;
+
+      ctx.clearRect(0, 0, size, size);
+      wheelSlices.forEach((slice, i) => {
+        const start = wheelAngle + i * arc;
+        const end = start + arc;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = slice.color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#DCE8F0';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + arc / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 13px Plus Jakarta Sans, sans-serif';
+        ctx.fillText(slice.label, r - 18, 5);
+        ctx.restore();
+      });
+
+      // Centro azul mate
+      ctx.beginPath();
+      ctx.arc(cx, cy, 24, 0, 2 * Math.PI);
+      ctx.fillStyle = '#EBF3F8';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#2A485E';
+      ctx.stroke();
+    }
+
+    document.getElementById('spin-wheel-btn').addEventListener('click', () => {
+      if (isSpinning) return;
+      isSpinning = true;
+      const extraSpins = (5 + Math.random() * 4) * 2 * Math.PI;
+      const startAngle = wheelAngle;
+      const targetAngle = startAngle + extraSpins;
+      const duration = 3200;
+      const startTime = performance.now();
+
+      function animateSpin(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        wheelAngle = startAngle + (targetAngle - startAngle) * easeOut;
+        drawWheel();
+
+        if (progress < 1) {
+          requestAnimationFrame(animateSpin);
+        } else {
+          isSpinning = false;
+          const normalized = (((-Math.PI / 2 - wheelAngle) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+          const idx = Math.floor(normalized / ((2 * Math.PI) / wheelSlices.length));
+          const chosen = wheelSlices[idx];
+          document.getElementById('wheel-result-box').innerHTML = `
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100/80 border border-emerald-300/80 text-eco-forest text-xs font-bold mb-2">
+              ¡Misión Asignada: ${chosen.label}!
+            </span>
+            <p class="text-eco-marine font-semibold text-base leading-relaxed">${chosen.task}</p>
+          `;
+          showToast(`Ruleta: Te tocó "${chosen.label}"`, 'success');
+        }
+      }
+      requestAnimationFrame(animateSpin);
+    });
+    drawWheel();
+
+    // --- D. RETO DE LOS 7 DÍAS ---
+    const sevenDaysData = [
+      { day: "Día 1", title: "Termo y bolsa propia", desc: "Sal de casa con tu botella reutilizable y bolsa de tela." },
+      { day: "Día 2", title: "Separación en casa", desc: "Separa los residuos orgánicos de los reciclables secos." },
+      { day: "Día 3", title: "Cero unicel y popotes", desc: "Rechaza envases de unicel y popotes desechables." },
+      { day: "Día 4", title: "Rescate de espacios", desc: "Recoge basura suelta en tu cuadra, escuela o parque." },
+      { day: "Día 5", title: "Reutiliza un envase", desc: "Convierte un frasco o botella en maceta u organizador." },
+      { day: "Día 6", title: "Ahorro consciente", desc: "Revisa fugas de agua y desconecta aparatos sin uso." },
+      { day: "Día 7", title: "Comparte conciencia", desc: "Invita a un familiar o amigo a sumarse a ECO VIDA." }
+    ];
+
+    let completed7Days = JSON.parse(localStorage.getItem('ecovida_7days') || '[]');
+
+    function renderSevenDays() {
+      const grid = document.getElementById('reto7-grid');
+      document.getElementById('reto7-counter').textContent = `${completed7Days.length} / 7 días`;
+      grid.innerHTML = sevenDaysData.map((d, idx) => {
+        const done = completed7Days.includes(idx);
+        return `
+          <div onclick="toggle7Day(${idx})" class="cursor-pointer rounded-2xl p-5 border transition-all ${done ? 'bg-emerald-100/65 border-eco-forest text-eco-marine' : 'bg-eco-smoke border-eco-border hover:border-eco-royal text-eco-ink'}">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${done ? 'bg-eco-forest text-white' : 'bg-eco-breeze text-eco-royal'}">${d.day}</span>
+              <div class="w-6 h-6 rounded-full flex items-center justify-center border ${done ? 'bg-eco-forest border-eco-forest text-white' : 'border-eco-sky'}">
+                ${done ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
+              </div>
+            </div>
+            <h4 class="font-display font-bold text-base text-eco-marine">${d.title}</h4>
+            <p class="text-xs text-eco-muted mt-1.5 leading-relaxed">${d.desc}</p>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    window.toggle7Day = function(idx) {
+      if (completed7Days.includes(idx)) {
+        completed7Days = completed7Days.filter(i => i !== idx);
+      } else {
+        completed7Days.push(idx);
+        showToast(`¡${sevenDaysData[idx].day} completado!`, 'success');
+      }
+      localStorage.setItem('ecovida_7days', JSON.stringify(completed7Days));
+      renderSevenDays();
+    };
+    renderSevenDays();
+
+    // --- E. CALCULADORA AMBIENTAL ---
+    document.getElementById('eco-calc-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const plastics = parseInt(document.getElementById('calc-plastics').value, 10);
+      const sorting = parseInt(document.getElementById('calc-sorting').value, 10);
+      const bags = parseInt(document.getElementById('calc-bags').value, 10);
+      const compost = parseInt(document.getElementById('calc-compost').value, 10);
+
+      const plasticScore = plastics === 0 ? 10 : plastics === 3 ? 6 : plastics === 8 ? 3 : 0;
+      const total = plasticScore + sorting + bags + compost;
+      const yearlyBottles = plastics * 52;
+
+      let level = '';
+      let advice = '';
+      if (total >= 32) {
+        level = 'Líder Ambiental Ejemplar';
+        advice = 'Tus hábitos reducen drásticamente la llegada de residuos a vertederos. Comparte tus prácticas de compostaje y separación en el muro de Comunidad.';
+      } else if (total >= 18) {
+        level = 'Agente de Cambio en Progreso';
+        advice = `¡Vas por buen camino! Si sustituyes tus envases desechables evitarías cerca de ${yearlyBottles} plásticos al año y sumarías aún más impacto positivo.`;
+      } else {
+        level = 'Gran Oportunidad de Transformación';
+        advice = `Hoy podrías estar generando alrededor de ${yearlyBottles} plásticos desechables al año. Comienza llevando una botella reutilizable y separando tus residuos orgánicos.`;
+      }
+
+      const resBox = document.getElementById('calc-result');
+      resBox.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-emerald-300/80">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-eco-forest">Diagnóstico Personalizado</span>
+            <h4 class="font-display font-extrabold text-2xl text-eco-marine mt-1">${level}</h4>
+          </div>
+          <div class="px-4 py-2 rounded-xl bg-eco-card border border-emerald-300/80 text-eco-forest font-display font-extrabold text-xl">
+            Puntaje: ${total} / 40
+          </div>
+        </div>
+        <p class="text-eco-ink text-sm leading-relaxed mt-4">${advice}</p>
+      `;
+      resBox.classList.remove('hidden');
+      showToast('Diagnóstico ambiental calculado', 'info');
+    });
+
+    // --- F. IDEAS CREATIVAS (GALERÍA DIY) ---
+    const diyIdeas = [
+      {
+        title: "Maceta de Autorriego con Botella PET",
+        materials: "1 botella PET de 2L, cordón de algodón, tijeras, tierra y planta.",
+        steps: "Corta la botella por la mitad, pasa el cordón por la tapa perforada, invierte la parte superior con tierra sobre la base con agua.",
+        img: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        title: "Organizadores con Latas y Frascos",
+        materials: "Latas limpias sin bordes filosos o frascos de vidrio, cuerda de yute o pintura acrílica.",
+        steps: "Lava y seca los envases, decora el exterior con cuerda o pintura ecológica y úsalos para lápices, cubiertos o semillas.",
+        img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        title: "Bancas y Jardineras con Ecoladrillos",
+        materials: "20 a 30 ecoladrillos bien compactados, malla o mezcla de tierra-cemento.",
+        steps: "Alinea los ecoladrillos en forma circular o rectangular para delimitar jardineras escolares o bancas comunitarias resistentes.",
+        img: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    document.getElementById('diy-grid').innerHTML = diyIdeas.map(idea => `
+      <div class="bg-eco-smoke rounded-2xl overflow-hidden border border-eco-border flex flex-col justify-between">
+        <div>
+          <img src="${idea.img}" onerror="this.onerror=null;this.src='https://placehold.co/600x400/2A485E/DCE8F0?text=Idea+Creativa';" alt="${idea.title}" class="w-full h-44 object-cover" />
+          <div class="p-5">
+            <h4 class="font-display font-bold text-lg text-eco-marine">${idea.title}</h4>
+            <p class="text-xs text-eco-royal font-semibold mt-2">Materiales: <span class="text-eco-muted font-normal">${idea.materials}</span></p>
+            <p class="text-xs text-eco-muted mt-2 leading-relaxed"><strong class="text-eco-marine">Cómo hacerlo:</strong> ${idea.steps}</p>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // -----------------------------------------------------------------------
+    // 5. RETOS AMBIENTALES ("Acepta el reto ECO VIDA") CON PROGRESO PERSISTENTE
+    // -----------------------------------------------------------------------
+    const mainChallenges = [
+      { id: 'c1', icon: 'ban', title: 'Un día sin plásticos desechables', desc: 'Evita bolsas, botellas y cubiertos de un solo uso durante 24 horas.' },
+      { id: 'c2', icon: 'layers', title: 'Separar correctamente los residuos', desc: 'Clasifica orgánicos, reciclables y no reciclables en tu hogar.' },
+      { id: 'c3', icon: 'repeat', title: 'Reutilizar materiales', desc: 'Dale una segunda vida útil a frascos, cajas, ropa o envases.' },
+      { id: 'c4', icon: 'droplet', title: 'Ahorrar agua', desc: 'Reduce tiempos de ducha y reutiliza agua limpia cuando sea posible.' },
+      { id: 'c5', icon: 'file-text', title: 'Reducir el consumo de papel', desc: 'Usa ambas caras de las hojas y prioriza apuntes o documentos digitales.' },
+      { id: 'c6', icon: 'sparkles', title: 'Participar en una jornada de limpieza', desc: 'Súmate o organiza una limpieza en tu calle, parque o escuela.' },
+      { id: 'c7', icon: 'hammer', title: 'Crear un objeto con reciclados', desc: 'Construye un ecoladrillo, maceta o utilidad con materiales recuperados.' },
+      { id: 'c8', icon: 'share-2', title: 'Compartir una acción positiva', desc: 'Publica tu compromiso ambiental en el muro de Comunidad ECO VIDA.' }
+    ];
+
+    let completedChallenges = JSON.parse(localStorage.getItem('ecovida_challenges') || '[]');
+
+    function renderChallenges() {
+      const grid = document.getElementById('challenges-grid');
+      const count = completedChallenges.length;
+      const total = mainChallenges.length;
+      const pct = Math.round((count / total) * 100);
+
+      document.getElementById('challenges-count').textContent = `${count} / ${total}`;
+      document.getElementById('challenges-percent').textContent = `${pct}% completado`;
+      document.getElementById('challenges-bar').style.width = `${pct}%`;
+
+      let badge = 'Explorador Inicial';
+      if (count >= 8) badge = 'Embajador ECO VIDA';
+      else if (count >= 5) badge = 'Guardián de la Tierra';
+      else if (count >= 2) badge = 'Activista Verde';
+      document.getElementById('challenges-badge').textContent = badge;
+
+      grid.innerHTML = mainChallenges.map(ch => {
+        const done = completedChallenges.includes(ch.id);
+        return `
+          <button onclick="toggleChallenge('${ch.id}')" class="text-left rounded-2xl p-5 border transition-all flex flex-col justify-between ${done ? 'bg-emerald-100/65 border-eco-forest' : 'bg-eco-smoke border-eco-border hover:border-eco-royal'}">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center ${done ? 'bg-eco-forest text-white' : 'bg-eco-breeze text-eco-royal border border-eco-border'}">
+                  <i data-lucide="${ch.icon}" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${done ? 'bg-eco-forest/15 text-eco-forest' : 'bg-eco-card border border-eco-border text-eco-muted'}">
+                  ${done ? '✓ Cumplido' : 'Pendiente'}
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-base text-eco-marine">${ch.title}</h3>
+              <p class="text-xs text-eco-muted mt-1.5 leading-relaxed">${ch.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    window.toggleChallenge = function(id) {
+      if (completedChallenges.includes(id)) {
+        completedChallenges = completedChallenges.filter(item => item !== id);
+      } else {
+        completedChallenges.push(id);
+        showToast('¡Reto ambiental completado y guardado!', 'success');
+      }
+      localStorage.setItem('ecovida_challenges', JSON.stringify(completedChallenges));
+      renderChallenges();
+    };
+    renderChallenges();
+
+    // 6. COMUNIDAD ECO VIDA (FIRESTORE EN TIEMPO REAL + RESPALDO PERSISTENTE)
+    // -----------------------------------------------------------------------
+    const defaultSeedPosts = [
+      {
+        id: 'seed-1',
+        author: 'Iniciativa ECO VIDA',
+        category: 'Compromiso ambiental',
+        location: 'Plataforma Global',
+        message: 'Nos comprometemos a promover la educación ambiental y la eliminación de los basureros a cielo abierto mediante acción ciudadana e innovación.',
+        likes: 14,
+        date: 'Iniciativa Oficial'
+      },
+      {
+        id: 'seed-2',
+        author: 'Brigada Juvenil Azul',
+        category: 'Campaña de limpieza',
+        location: 'Parque Ribereño',
+        message: 'Este fin de semana realizaremos separación de plásticos PET y limpieza en el sendero principal del parque. ¡Lleva tus guantes y termo!',
+        likes: 9,
+        date: 'Comunidad Activa'
+      }
+    ];
+
+    let wallPosts = JSON.parse(localStorage.getItem('ecovida_wall_posts') || 'null') || [...defaultSeedPosts];
+    let currentWallFilter = 'todas';
+    let firestoreDb = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'ecovida-app';
+
+    function renderWallPosts() {
+      const container = document.getElementById('community-posts-list');
+      const filtered = currentWallFilter === 'todas'
+        ? wallPosts
+        : wallPosts.filter(p => p.category === currentWallFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="matte-card rounded-2xl p-8 text-center text-eco-muted text-sm">Aún no hay publicaciones en esta categoría. ¡Sé el primero en compartir tu aporte!</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(post => `
+        <article class="matte-card rounded-2xl p-5 sm:p-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-eco-marine text-white font-display font-bold flex items-center justify-center text-sm uppercase">
+                ${(post.author || 'E').charAt(0)}
+              </div>
+              <div>
+                <h4 class="font-bold text-eco-marine text-sm">${escapeHTML(post.author)}</h4>
+                <p class="text-[11px] text-eco-muted">
+                  ${post.location ? `📍 ${escapeHTML(post.location)} · ` : ''}${post.date || 'Reciente'}
+                </p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-eco-breeze border border-eco-border text-eco-royal text-xs font-semibold">
+              ${escapeHTML(post.category)}
+            </span>
+          </div>
+
+          <p class="text-eco-ink text-sm leading-relaxed">${escapeHTML(post.message)}</p>
+
+          <div class="pt-2 flex items-center justify-between border-t border-eco-border">
+            <button onclick="supportPost('${post.id}')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-eco-smoke hover:bg-emerald-100/70 border border-eco-border hover:border-eco-forest/50 text-xs font-bold text-eco-marine hover:text-eco-forest transition">
+              <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+              <span>Me sumo (${post.likes || 0})</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          const auth = getAuth(app);
+          firestoreDb = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (user && firestoreDb) {
+              document.getElementById('db-status-pill').innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-eco-forest"></span>
+                <span>Nube Sincronizada</span>
+              `;
+              const postsRef = collection(firestoreDb, 'artifacts', appId, 'public', 'data', 'ecovida_posts');
+              onSnapshot(postsRef, (snapshot) => {
+                const cloudPosts = [];
+                snapshot.forEach(docSnap => {
+                  cloudPosts.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                cloudPosts.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                wallPosts = [...cloudPosts, ...defaultSeedPosts];
+                renderWallPosts();
+              }, (err) => {
+                console.warn('Usando almacenamiento local de respaldo:', err);
+              });
+            }
+          });
+        }
+      } catch (e) {
+        console.warn('Modo persistencia local activo:', e);
+      }
+    }
+    initCloudSync();
+
+    document.getElementById('community-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const author = document.getElementById('comm-author').value.trim();
+      const category = document.getElementById('comm-category').value;
+      const location = document.getElementById('comm-location').value.trim();
+      const message = document.getElementById('comm-message').value.trim();
+
+      if (!author || !message) {
+        showToast('Por favor completa tu nombre y tu mensaje.', 'error');
+        return;
+      }
+
+      const newPost = {
+        id: 'post-' + Date.now(),
+        author,
+        category,
+        location,
+        message,
+        likes: 1,
+        createdAtMs: Date.now(),
+        date: new Date().toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' })
+      };
+
+      if (firestoreDb && currentUser) {
+        try {
+          const postsRef = collection(firestoreDb, 'artifacts', appId, 'public', 'data', 'ecovida_posts');
+          await addDoc(postsRef, { ...newPost, createdAt: serverTimestamp() });
+          showToast('¡Publicación guardada en la comunidad ECO VIDA!', 'success');
+        } catch (err) {
+          wallPosts.unshift(newPost);
+          localStorage.setItem('ecovida_wall_posts', JSON.stringify(wallPosts));
+          renderWallPosts();
+          showToast('¡Publicación guardada correctamente!', 'success');
+        }
+      } else {
+        wallPosts.unshift(newPost);
+        localStorage.setItem('ecovida_wall_posts', JSON.stringify(wallPosts));
+        renderWallPosts();
+        showToast('¡Tu compromiso ha sido publicado en el muro!', 'success');
+      }
+
+      document.getElementById('community-form').reset();
+    });
+
+    window.supportPost = async function(postId) {
+      if (firestoreDb && currentUser && !postId.startsWith('seed-') && !postId.startsWith('post-')) {
+        try {
+          const docRef = doc(firestoreDb, 'artifacts', appId, 'public', 'data', 'ecovida_posts', postId);
+          await updateDoc(docRef, { likes: increment(1) });
+          showToast('¡Te has sumado a esta iniciativa!', 'success');
+          return;
+        } catch (e) { /* fallback local */ }
+      }
+      const target = wallPosts.find(p => p.id === postId);
+      if (target) {
+        target.likes = (target.likes || 0) + 1;
+        localStorage.setItem('ecovida_wall_posts', JSON.stringify(wallPosts));
+        renderWallPosts();
+        showToast('¡Apoyo registrado!', 'success');
+      }
+    };
+
+    document.querySelectorAll('.wall-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.wall-filter-btn').forEach(b => {
+          b.className = 'wall-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-eco-card text-eco-muted hover:text-eco-marine border border-eco-border';
+        });
+        btn.className = 'wall-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-eco-royal text-white';
+        currentWallFilter = btn.dataset.wallFilter;
+        renderWallPosts();
+      });
+    });
+    renderWallPosts();
+
+    // -----------------------------------------------------------------------
+    // 7. INTEGRANTES DEL PROYECTO (EDITABLES SIN DATOS INVENTADOS)
+    // -----------------------------------------------------------------------
+    const defaultTeam = [
+      { id: 1, name: "[Nombre completo del integrante 1]", role: "[Participación o función en el proyecto]", photo: "" },
+      { id: 2, name: "[Nombre completo del integrante 2]", role: "[Participación o función en el proyecto]", photo: "" },
+      { id: 3, name: "[Nombre completo del integrante 3]", role: "[Participación o función en el proyecto]", photo: "" },
+      { id: 4, name: "[Nombre completo del integrante 4]", role: "[Participación o función en el proyecto]", photo: "" }
+    ];
+
+    let teamMembers = JSON.parse(localStorage.getItem('ecovida_team') || 'null') || defaultTeam;
+    let isEditingTeam = false;
+
+    function renderTeam() {
+      const grid = document.getElementById('team-grid');
+      grid.innerHTML = teamMembers.map((m, idx) => `
+        <div class="matte-card rounded-3xl p-6 text-center flex flex-col justify-between relative">
+          ${isEditingTeam && teamMembers.length > 1 ? `
+            <button onclick="removeTeamMember(${idx})" title="Eliminar tarjeta" class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-600 hover:text-white flex items-center justify-center transition">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          ` : ''}
+
+          <div>
+            <!-- Espacio para Fotografía -->
+            <div class="w-28 h-28 mx-auto rounded-2xl overflow-hidden bg-eco-smoke border-2 border-dashed border-eco-sky flex items-center justify-center mb-4 relative">
+              ${m.photo 
+                ? `<img src="${escapeHTML(m.photo)}" onerror="this.onerror=null;this.src='https://placehold.co/300x300/2A485E/DCE8F0?text=Foto';" alt="${escapeHTML(m.name)}" class="w-full h-full object-cover" />`
+                : `<div class="text-center p-2">
+                     <i data-lucide="user-plus" class="w-8 h-8 text-eco-electric mx-auto"></i>
+                     <span class="text-[10px] text-eco-muted block mt-1">Espacio para foto</span>
+                   </div>`
+              }
+            </div>
+
+            ${isEditingTeam ? `
+              <div class="space-y-2.5 text-left mt-2">
+                <input type="text" value="${escapeHTML(m.name)}" onchange="updateTeamField(${idx}, 'name', this.value)" placeholder="Nombre completo" class="w-full px-3 py-2 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine text-xs" />
+                <input type="text" value="${escapeHTML(m.role)}" onchange="updateTeamField(${idx}, 'role', this.value)" placeholder="Rol o función" class="w-full px-3 py-2 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine text-xs" />
+                <input type="url" value="${escapeHTML(m.photo)}" onchange="updateTeamField(${idx}, 'photo', this.value)" placeholder="URL de fotografía (opcional)" class="w-full px-3 py-2 rounded-xl bg-eco-smoke border border-eco-border text-eco-marine text-xs" />
+              </div>
+            ` : `
+              <h3 class="font-display font-bold text-lg text-eco-marine leading-snug">${escapeHTML(m.name)}</h3>
+              <p class="text-xs sm:text-sm text-eco-royal font-medium mt-1.5">${escapeHTML(m.role)}</p>
+            `}
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-eco-border">
+            <span class="text-[11px] text-eco-muted uppercase tracking-wider font-semibold">Integrante ECO VIDA</span>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    window.updateTeamField = function(idx, field, value) {
+      teamMembers[idx][field] = value;
+      localStorage.setItem('ecovida_team', JSON.stringify(teamMembers));
+    };
+
+    window.removeTeamMember = function(idx) {
+      teamMembers.splice(idx, 1);
+      localStorage.setItem('ecovida_team', JSON.stringify(teamMembers));
+      renderTeam();
+    };
+
+    document.getElementById('toggle-team-edit').addEventListener('click', () => {
+      isEditingTeam = !isEditingTeam;
+      document.getElementById('team-edit-label').textContent = isEditingTeam ? 'Guardar cambios del equipo' : 'Personalizar integrantes';
+      document.getElementById('add-team-member').classList.toggle('hidden', !isEditingTeam);
+      if (!isEditingTeam) {
+        showToast('Datos del equipo guardados correctamente', 'success');
+      }
+      renderTeam();
+    });
+
+    document.getElementById('add-team-member').addEventListener('click', () => {
+      const nextNum = teamMembers.length + 1;
+      teamMembers.push({
+        id: Date.now(),
+        name: `[Nombre completo del integrante ${nextNum}]`,
+        role: "[Participación o función en el proyecto]",
+        photo: ""
+      });
+      localStorage.setItem('ecovida_team', JSON.stringify(teamMembers));
+      renderTeam();
+    });
+    renderTeam();
+
+    // -----------------------------------------------------------------------
+    // 8. CONTACTO: VALIDACIÓN, ENVÍO Y REDES CONFIGURABLES
+    // -----------------------------------------------------------------------
+    const savedContactConfig = JSON.parse(localStorage.getItem('ecovida_contact_config') || 'null') || {
+      email: 'contacto@ecovida-proyecto.org',
+      ig: '',
+      fb: '',
+      yt: ''
+    };
+
+    function applyContactConfig() {
+      const emailEl = document.getElementById('display-contact-email');
+      emailEl.textContent = savedContactConfig.email;
+      emailEl.href = `mailto:${savedContactConfig.email}`;
+      document.getElementById('input-config-email').value = savedContactConfig.email;
+      document.getElementById('input-config-ig').value = savedContactConfig.ig;
+      document.getElementById('input-config-fb').value = savedContactConfig.fb;
+      document.getElementById('input-config-yt').value = savedContactConfig.yt;
+
+      const igLink = document.getElementById('social-instagram');
+      const fbLink = document.getElementById('social-facebook');
+      const ytLink = document.getElementById('social-youtube');
+      igLink.href = savedContactConfig.ig || '#contacto';
+      fbLink.href = savedContactConfig.fb || '#contacto';
+      ytLink.href = savedContactConfig.yt || '#contacto';
+    }
+    applyContactConfig();
+
+    document.querySelectorAll('.social-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (link.getAttribute('href') === '#contacto') {
+          e.preventDefault();
+          document.getElementById('contact-config-panel').classList.remove('hidden');
+          showToast(`Configura aquí el enlace oficial de ${link.dataset.network}`, 'info');
+        } else {
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener noreferrer');
+        }
+      });
+    });
+
+    document.getElementById('edit-contact-config-btn').addEventListener('click', () => {
+      document.getElementById('contact-config-panel').classList.toggle('hidden');
+    });
+
+    document.getElementById('save-contact-config-btn').addEventListener('click', () => {
+      const newEmail = document.getElementById('input-config-email').value.trim();
+      if (newEmail && newEmail.includes('@')) {
+        savedContactConfig.email = newEmail;
+      }
+      savedContactConfig.ig = document.getElementById('input-config-ig').value.trim();
+      savedContactConfig.fb = document.getElementById('input-config-fb').value.trim();
+      savedContactConfig.yt = document.getElementById('input-config-yt').value.trim();
+      localStorage.setItem('ecovida_contact_config', JSON.stringify(savedContactConfig));
+      applyContactConfig();
+      document.getElementById('contact-config-panel').classList.add('hidden');
+      showToast('Correo y redes sociales actualizados', 'success');
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const subject = document.getElementById('contact-subject').value;
+      const message = document.getElementById('contact-message').value.trim();
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      let valid = true;
+
+      document.getElementById('err-contact-name').classList.toggle('hidden', name.length >= 2);
+      if (name.length < 2) valid = false;
+
+      document.getElementById('err-contact-email').classList.toggle('hidden', emailRegex.test(email));
+      if (!emailRegex.test(email)) valid = false;
+
+      document.getElementById('err-contact-message').classList.toggle('hidden', message.length >= 10);
+      if (message.length < 10) valid = false;
+
+      if (!valid) {
+        showToast('Revisa los campos marcados antes de enviar.', 'error');
+        return;
+      }
+
+      const contactRecord = {
+        name,
+        email,
+        subject,
+        message,
+        createdAt: new Date().toISOString()
+      };
+
+      if (firestoreDb && currentUser) {
+        try {
+          const msgRef = collection(firestoreDb, 'artifacts', appId, 'public', 'data', 'ecovida_messages');
+          await addDoc(msgRef, contactRecord);
+        } catch (err) { /* fallback local */ }
+      }
+
+      const storedMsgs = JSON.parse(localStorage.getItem('ecovida_messages') || '[]');
+      storedMsgs.push(contactRecord);
+      localStorage.setItem('ecovida_messages', JSON.stringify(storedMsgs));
+
+      document.getElementById('contact-form').classList.add('hidden');
+      document.getElementById('contact-success-box').classList.remove('hidden');
+      showToast('¡Mensaje enviado exitosamente!', 'success');
+    });
+
+    document.getElementById('reset-contact-btn').addEventListener('click', () => {
+      document.getElementById('contact-form').reset();
+      document.getElementById('contact-success-box').classList.add('hidden');
+      document.getElementById('contact-form').classList.remove('hidden');
+    });
+
+    // Inicializar todos los iconos Lucide al cargar
+    lucide.createIcons();
+  </script>
+</body>
+</html>
